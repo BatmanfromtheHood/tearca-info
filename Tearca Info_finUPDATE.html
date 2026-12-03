@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<meta name="theme-color" content="#f4f6f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1210" media="(prefers-color-scheme: dark)">
+<title>Tearca Info</title>
+<style>
+:root{--bg:#f4f6f5;--card:#fff;--ink:#0e1a16;--mute:#66756e;--line:#e4eae7;--soft:#e9efec;--acc:#0f7b66;--acc-soft:#e0f1ec;--acc-ink:#fff;--navbg:rgba(255,255,255,.9);--warn:#fff4d6;--warn-ink:#6b5200;--shadow:0 1px 2px rgba(14,26,22,.04),0 6px 18px rgba(14,26,22,.04);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1210;--card:#131d1a;--ink:#e9f2ee;--mute:#8da39a;--line:#1f2d28;--soft:#1a2723;--acc:#41d6b1;--acc-soft:#12302a;--acc-ink:#04211b;--navbg:rgba(19,29,26,.9);--warn:#3a3210;--warn-ink:#f1d98a;--shadow:none;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1210;--card:#131d1a;--ink:#e9f2ee;--mute:#8da39a;--line:#1f2d28;--soft:#1a2723;--acc:#41d6b1;--acc-soft:#12302a;--acc-ink:#04211b;--navbg:rgba(19,29,26,.9);--warn:#3a3210;--warn-ink:#f1d98a;--shadow:none;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.5 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,system-ui,sans-serif;letter-spacing:-.005em;padding-bottom:96px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+.i{display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ico{display:inline-flex;flex:none}
+header{max-width:640px;margin:0 auto;padding:18px 18px 8px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+h1{font-size:1.2rem;font-weight:700;margin:0;line-height:1.15;letter-spacing:-.02em}
+.sub{color:var(--mute);font-size:.76rem;margin-top:2px;line-height:1.2}
+.langs{display:flex;background:var(--soft);border-radius:11px;padding:3px;gap:2px;flex:none}
+.langs button{border:0;background:none;color:var(--mute);font-weight:700;font-size:.7rem;padding:6px 8px;border-radius:8px;cursor:pointer}
+.langs button.on{background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
+main{max-width:640px;margin:0 auto;padding:6px 18px 0}
+section{display:none}section.on{display:block}
+.sl{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:16px 2px 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 18px;margin-bottom:12px;box-shadow:var(--shadow)}
+.card p{margin:10px 0 0;font-size:.93rem;line-height:1.55}
+.mute{color:var(--mute);font-size:.85rem}
+p.mute{margin:12px 4px}
+.warn{background:var(--warn);color:var(--warn-ink);border-radius:14px;padding:10px 14px;font-size:.86rem;margin-bottom:12px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--navbg);-webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav div{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(7,1fr);padding:7px 4px 5px}
+nav a{display:flex;flex-direction:column;align-items:center;gap:3px;text-decoration:none;color:var(--mute);font-size:.58rem;font-weight:600;line-height:1.1;text-align:center;padding:1px;min-width:0}
+nav a .ico{width:40px;height:28px;border-radius:14px;align-items:center;justify-content:center}
+nav a.on{color:var(--acc)}
+nav a.on .ico{background:var(--acc-soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;background:var(--acc-soft);color:var(--acc);border-radius:12px;padding:11px 15px;font-weight:600;font-size:.88rem;text-decoration:none;cursor:pointer;line-height:1}
+.btn.pri{background:var(--acc);color:var(--acc-ink)}
+.btn.sm{padding:7px 11px;font-size:.76rem;gap:5px;margin-left:auto;white-space:nowrap;border-radius:10px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.seg{display:flex;background:var(--soft);padding:4px;border-radius:15px;gap:4px;margin:4px 0 14px}
+.seg button{flex:1;border:0;background:none;color:var(--mute);font-weight:600;font-size:.84rem;padding:10px 6px;border-radius:11px;cursor:pointer;line-height:1.2}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
+.seg.cat button{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:.72rem;padding:10px 2px}
+.seg.cat button.on{color:var(--acc)}
+.times{display:flex;flex-wrap:wrap;gap:8px}
+.time{padding:8px 13px;border-radius:12px;background:var(--soft);font-variant-numeric:tabular-nums;font-weight:600;font-size:.9rem}
+.time.nx{background:var(--acc);color:var(--acc-ink)}
+.time.past{opacity:.35}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.row b{font-size:1.02rem}
+.badge{font-size:.68rem;font-weight:700;border-radius:99px;padding:4px 10px;background:var(--soft);color:var(--mute);white-space:nowrap}
+.badge.o{background:var(--acc-soft);color:var(--acc)}
+.meta{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:.86rem;margin-top:8px}
+.ah{display:flex;align-items:center;gap:12px}
+.ah b{font-size:1rem}
+.aic{width:40px;height:40px;border-radius:13px;background:var(--acc-soft);color:var(--acc);display:grid;place-items:center;flex:none}
+.dep{padding:4px 18px}
+.dr{display:flex;align-items:center;gap:12px;padding:14px 0}
+.dr+.dr{border-top:1px solid var(--line)}
+.dib{width:42px;height:42px;border-radius:14px;background:var(--acc-soft);color:var(--acc);display:grid;place-items:center;flex:none}
+.dl{flex:1;min-width:0}
+.dl b{display:block;font-size:.95rem}
+.dt{text-align:right}
+.big{font-size:1.55rem;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.1}
+.none{font-size:.8rem;font-weight:600;max-width:120px;margin-left:auto}
+.cdn{font-size:.75rem;color:var(--acc);font-weight:600;margin-top:2px}
+a.wx{display:block;text-decoration:none}
+.wx{border-radius:24px;padding:20px 22px;color:#fff;margin-bottom:12px;background:linear-gradient(145deg,#8da2b8,#5f7488)}
+.wx.clear{background:linear-gradient(145deg,#f7b955,#ee8a4a)}
+.wx.partly_cloudy{background:linear-gradient(145deg,#6fb1ea,#5a86b9)}
+.wx.rain{background:linear-gradient(145deg,#5f84ab,#34506f)}
+.wx.snow{background:linear-gradient(145deg,#7aa7d2,#4d7eb0)}
+.wx .r{display:flex;justify-content:space-between;align-items:flex-start}
+.wx .m{font-size:.82rem;opacity:.92}
+.wx .t{font-size:4rem;font-weight:300;line-height:1;letter-spacing:-.04em;margin:8px 0 4px}
+.wx .cd{font-size:1rem;font-weight:600}
+.wx .ico{opacity:.95}
+.stats{display:flex;gap:16px;margin-top:16px;font-size:.88rem;font-weight:600}
+.stat{display:inline-flex;align-items:center;gap:5px}
+.wxh{display:flex;gap:9px;align-items:flex-start;margin-top:14px;padding-top:13px;border-top:1px solid rgba(255,255,255,.28);font-size:.85rem;line-height:1.4}
+.wxh .ico{margin-top:1px}
+.tip{display:flex;gap:12px;align-items:flex-start;background:var(--acc-soft);border-radius:18px;padding:14px 16px;margin-bottom:12px}
+.tip .ico{color:var(--acc);margin-top:1px}
+.tip b{display:block;font-size:.7rem;color:var(--acc);text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px}
+.tip div{font-size:.92rem;line-height:1.45}
+.days{display:flex;gap:8px;overflow-x:auto;margin:0 -18px 8px;padding:2px 18px 8px;scrollbar-width:none}
+.days::-webkit-scrollbar{display:none}
+.dc{flex:0 0 auto;min-width:74px;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:.78rem;color:var(--mute);font-weight:600}
+.dc b{color:var(--ink);font-size:1.05rem}
+.dc .lo{font-weight:500}
+.dc .pr{font-size:.7rem;color:var(--acc);display:inline-flex;align-items:center;gap:2px}
+.emg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.emg a{text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:16px;background:var(--card);display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow)}
+.emg .ico{color:var(--acc)}
+.emg b{font-size:1.7rem;color:var(--ink);letter-spacing:-.02em;line-height:1}
+.emg .l{font-size:.82rem;color:var(--mute)}
+.kv{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid var(--line);font-size:.88rem}
+.kv span{color:var(--mute);flex:none}
+.kv b{text-align:right;font-weight:600}
+.card p+.kv{margin-top:12px}
+#rep{margin:4px 0 14px;display:flex;flex-direction:column;align-items:center;gap:10px;font-size:.82rem}
+footer{max-width:640px;margin:6px auto 0;padding:0 20px;color:var(--mute);font-size:.74rem;text-align:center}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><div><h1 id="ttl"></h1><div class="sub" id="sub"></div></div></div>
+  <div class="langs" id="langs"></div>
+</header>
+<nav><div id="nav"></div></nav>
+<main>
+  <section id="home"></section>
+  <section id="bus"></section>
+  <section id="weather"></section>
+  <section id="eat"></section>
+  <section id="taxi"></section>
+  <section id="health"></section>
+  <section id="info"></section>
+</main>
+<footer><div id="rep"></div><div id="foot"></div></footer>
+<script>
+// ====== EDIT THESE DATA BLOCKS ======
+// Bus timetable: operator IVE, Monday to Friday. No weekend times provided yet.
+const BUS_SAMPLE = false;
+const BUS_CO = "IVE";
+const BUS_TEL = "+389 78 300 855";
+const BUS = {
+  toTetovo: { wk: ["06:30","08:50","10:35","11:45","14:30","16:00"],
+              we: [] },
+  toTearce: { wk: ["07:20","10:00","11:15","14:00","15:30","17:00"],
+              we: [] }
+};
+// Places: {n:name, nm:name in Macedonian Cyrillic, t:type (restaurant, bakery, cafe, market), h:"open-close" 24h, c:[closed weekdays, 0=Sunday], pr:"price per person in MKD", p:phone, a:address}
+const PLACES = [
+  {n:"NOMA",nm:"НОМА",t:"restaurant",h:"09:00-00:00",pr:"400–1,600",p:"+389 70 888 868"},
+  {n:"BADI",nm:"БАДИ",t:"restaurant",h:"09:00-00:00"},
+  {n:"RIVERA",nm:"РИВЕРА",t:"restaurant",h:"07:00-23:00",p:"+389 70 801 427"},
+  {n:"LESHNIK",nm:"ЛЕШНИК",t:"restaurant",h:"14:00-23:30",c:[0],pr:"400–1,000",p:"+389 75 489 611"},
+  {n:"TRIO",nm:"ТРИО",t:"restaurant",h:"16:00-00:00",c:[0],p:"+389 78 844 856"},
+  {n:"BAZA BAR",nm:"БАЗА БАР",t:"restaurant",h:"08:00-02:00",pr:"200–400",p:"+389 78 600 951"},
+  {n:"KAJ ZMIJA",nm:"КАЈ ЗМИЈА",t:"restaurant",h:"17:00-00:00",c:[0],p:"+389 70 548 703"},
+  {n:"BUREKTORE CUTA",nm:"БУРЕКТОРЕ ЦУТА",t:"restaurant",h:"17:00-02:00",p:"+389 70 641 149"},
+  {n:"Te Jetmiri",nm:"Те Јетмири",t:"cafe"},{n:"Te Ertani",nm:"Те Ертани",t:"cafe"},{n:"Te Erolli",nm:"Те Ероли",t:"cafe"},{n:"Te Besimi",nm:"Те Бесими",t:"cafe"},{n:"Te Çavja",nm:"Те Чавја",t:"cafe"},{n:"Te Bujamini",nm:"Те Бујамини",t:"cafe"},
+  {n:"Besjana",nm:"Бесјана",t:"market"},{n:"Ardi - Andi",nm:"Арди - Анди",t:"market"},{n:"Nart",nm:"Нарт",t:"market"},{n:"Merkez",nm:"Меркез",t:"market"},
+  {n:"Diti Prizren 1",nm:"Дити Призрен 1",t:"bakery"}
+];
+const WEATHER_Q = "Tearce+North+Macedonia";
+// ====== TRANSLATIONS ======
+const T = {
+sq:{title:"Tearca Info",sub:"Informata të dobishme për banorët",home:"Ballina",bus:"Autobusi",weather:"Moti",eat:"Ushqim & Kafe",taxi:"Taksi",info:"Info",
+ next:"Nisja e radhës",inm:"pas",min:"min",tt:"Tearcë → Tetovë",tr:"Tetovë → Tearcë",wk:"E hënë – e premte",we:"Fundjavë",co:"Kompania",sp:"Pika e nisjes",sp_toTetovo:"Komuna e Tearcës",sp_toTearce:"VERO Market",nowe:"Orari i fundjavës nuk është i listuar. Pyesni kompaninë.",mon:"E hënë nga",
+ sbus:"Orari është shembull. Konfirmojeni me operatorin para përdorimit.",none:"Nuk ka më nisje sot",tmr:"Nesër nga",
+ wt:"Moti në Tearcë",wtx:"Për kushtet live hapni Google.",now:"Tani",today:"Sot",hi:"Maks",lo:"Min",tip:"Këshilla e ditës",days:"Ditët në vijim",snap:"Parashikimi i datës ",wold:"Të dhënat e motit janë të vjetruara. Do të përditësohen së shpejti.",c_clear:"Qiell i hapur",c_cloudy:"Me re",c_partly_cloudy:"Pjesërisht me re",c_rain:"Shi",c_snow:"Borë",h_snow:"Po vjen bora! Vishni çizme të ngrohta dhe kapelë, dhe shijoni pamjen e bukur të bardhë.",h_rain:"Mund të bjerë shi sot, ndaj një çadër në çantë është ide e mirë. Pas shiut ajri bëhet i pastër dhe i freskët!",h_frost:"Ditë me ngricë! Veshjet e ngrohta, dorezat dhe kapela do t’ju mbajnë ngrohtë, dhe një çaj i nxehtë shijon edhe më mirë në të ftohtë.",h_cold:"Ditë e freskët. Një xhaketë e ngrohtë është e përkryer, dhe ajri i pastër ju zgjon mirë.",h_cool:"Mot i butë dhe i freskët. Një xhaketë e lehtë mjafton për një shëtitje të këndshme.",h_mild:"Mot i bukur! Rrobat e lehta dhe një buzëqeshje mjaftojnë. Ideale për shëtitje jashtë.",h_hot:"Ditë e ngrohtë me diell! Syzet e diellit, një kapelë dhe shumë ujë do t’ju bëjnë të ndiheni rehat.",h_tmr_snow:"Nesër pritet borë: nisuni pak më herët për autobusin dhe shijoni pamjet e dimrit.",h_tmr_rain:"Nesër mund të bjerë shi: mbajeni çadrën gati pranë derës.",wg:"Moti live në Google",ww:"Harta e erës dhe shiut (Windy)",
+ dishes:"Gatime tradicionale",places:"Restorante dhe vende ku mund të hani",all:"Të gjitha",sample:"Shembull",noplaces:"Nuk ka vende ende.",
+ restaurant:"Restorant",grill:"Skarë",bakery:"Furrë",cafe:"Kafe",market:"Market",
+ rt:"Udhëtim së bashku",offer:"Ofroj vend",need:"Kërkoj vend",from:"Nga",to:"Drejt",date:"Data",time:"Ora",seats:"Vende",name:"Emri",phone:"Telefoni",post:"Posto",
+ share:"Ndaj në WhatsApp",del:"Fshi",call:"Thirr",empty:"Nuk ka njoftime. Postoni të parin.",rnote:"Njoftimet ruhen vetëm në këtë pajisje. Përdorni “Ndaj” për t’i dërguar në grupet e fshatit.",
+ emerg:"Numrat e urgjencës",gen:"Urgjenca e përgjithshme",police:"Policia",fire:"Zjarrfikësit",amb:"Ambulanca",
+ foot:"© 2026 Tearca Info · Liridon Asani",place:"Vendi",about:"Rreth Tearcës",map:"Hap në hartë",rq:"Nuk e keni vendosur ende çfarë të gatuani sot?",rcta:"Shihni recetën e ditës",rday:"Receta e ditës",rq2:"Ju duhet taksi? Taksitë private në Tearcë ju çojnë në Tetovë, Gostivar, Shkup, aeroporte, Kosovë dhe Shqipëri.",pl_tearce:"Tearcë",pl_tetovo:"Tetovë",pl_skopje:"Shkup",pl_airport:"Aeroporti i Shkupit",pl_kosovo:"Kosovë",pl_gostivar:"Gostivar",pl_other:"Tjetër",pl_prairport:"Aeroporti i Prishtinës",pl_albania:"Shqipëri",pl_tiairport:"Aeroporti i Tiranës",txi:"Taksitë private në Tearcë ju çojnë drejt:",tnote:"Çmimin dhe vendin e marrjes konfirmojini kur telefononi.",son:"Hapur tani",soff:"Mbyllur",eday:"Çdo ditë",mts:"E hënë – e shtunë",sunc:"E diel: mbyllur",pp:"për person",pharm:"Barnatore",emt:"Urgjenca",health:"Shëndeti",clinic:"Klinika",sat:"E shtunë",h24:"Hapur 24 orë",gas:"Pompa e benzinës",polst:"Stacioni i Policisë Tearcë",post:"Posta e Tearcës",muni:"Komuna e Tearcës",svc:"Shërbime",web:"Faqja e internetit",seat:"E theksuar: qendra e komunës.",maddr:"Tearcë, 1224",newsh:"Titujt e fundit",newsd:"Lajme nga portalet në gjuhën shqipe dhe maqedonase. Hapen në faqet origjinale.",newsx:"Titujt zgjidhen automatikisht nga time.mk dhe fax.al. Tearca Info nuk mban përgjegjësi për përmbajtjen e tyre.",newsw:"titujt në maqedonisht",rep:"Raporto një gabim",repq:"Informacion i gabuar ose që mungon?",chk:"Kontrolluar së fundi: ",wsrc:"Të dhënat e motit: ",lic:"Teksti nga Wikipedia dhe Wikivoyage është përshtatur sipas licencës ",upd:"Përditësuar: ",ld:"Po ngarkohet…",notices:"Njoftime",news:"Lajme",dir:"Udhëzime",asrc:"Burimet: Wikipedia, Wikivoyage dhe listime turistike. Kontrolloni orarin e punës dhe itineraret para vizitës."},
+mk:{title:"Теарца Инфо",sub:"Корисни информации за жителите",home:"Почетна",bus:"Автобус",weather:"Време",eat:"Храна и кафе",taxi:"Такси",info:"Инфо",
+ next:"Следно поаѓање",inm:"за",min:"мин",tt:"Теарце → Тетово",tr:"Тетово → Теарце",wk:"Понеделник – петок",we:"Викенд",co:"Превозник",sp:"Почетна станица",sp_toTetovo:"Општина Теарце",sp_toTearce:"VERO Market",nowe:"Нема наведен ред на возење за викенд. Прашајте го превозникот.",mon:"Понеделник од",
+ sbus:"Редот на возење е пример. Потврдете го кај превозникот пред употреба.",none:"Нема повеќе поаѓања денес",tmr:"Утре од",
+ wt:"Времето во Теарце",wtx:"За актуелна состојба отворете Google.",now:"Сега",today:"Денес",hi:"Макс",lo:"Мин",tip:"Совет на денот",days:"Наредни денови",snap:"Прогноза од ",wold:"Овие податоци за времето повеќе не се актуелни. Наскоро ќе бидат ажурирани.",c_clear:"Ведро",c_cloudy:"Облачно",c_partly_cloudy:"Делумно облачно",c_rain:"Дожд",c_snow:"Снег",h_snow:"Доаѓа снег! Обујте топли чизми, ставете капа и уживајте во убавиот бел пејзаж.",h_rain:"Денес може да врне, па чадорот во торбата е добра идеја. По дождот воздухот е свеж и чист!",h_frost:"Мразовит ден! Топла облека, ракавици и капа ќе ве чуваат на топло, а топол чај пријае уште повеќе на студ.",h_cold:"Свеж ден. Топла јакна е совршена, а чистиот воздух убаво буди.",h_cool:"Блага и свежа температура. Лесна јакна е сè што ви треба за пријатна прошетка.",h_mild:"Прекрасно време! Лесна облека и насмевка се доволни. Идеално за прошетка.",h_hot:"Топол сончев ден! Сончеви очила, капа и многу вода ќе ви помогнат да се чувствувате пријатно.",h_tmr_snow:"Утре се очекува снег: тргнете малку порано за автобусот и уживајте во зимските глетки.",h_tmr_rain:"Утре може да врне: чадорот нека биде подготвен до вратата.",wg:"Времето во живо на Google",ww:"Карта на ветер и дожд (Windy)",
+ dishes:"Традиционални јадења",places:"Ресторани и места за јадење",all:"Сите",sample:"Пример",noplaces:"Сè уште нема места.",
+ restaurant:"Ресторан",grill:"Скара",bakery:"Пекара",cafe:"Кафуле",market:"Маркет",
+ rt:"Заеднички превоз",offer:"Нудам место",need:"Барам место",from:"Од",to:"До",date:"Датум",time:"Час",seats:"Места",name:"Име",phone:"Телефон",post:"Објави",
+ share:"Сподели на WhatsApp",del:"Избриши",call:"Повикај",empty:"Нема огласи. Објавете први.",rnote:"Огласите се чуваат само на овој уред. Користете „Сподели“ за групите во селото.",
+ emerg:"Броеви за итни случаи",gen:"Единствен број",police:"Полиција",fire:"Пожарникари",amb:"Брза помош",
+ foot:"© 2026 Tearca Info · Лиридон Асани",place:"Место",about:"За Теарце",map:"Отвори на мапа",rq:"Не знаете што да готвите денес?",rcta:"Погледнете го рецептот на денот",rday:"Рецепт на денот",rq2:"Ви треба такси? Приватните такси во Теарце ве возат до Тетово, Гостивар, Скопје, аеродроми, Косово и Албанија.",pl_tearce:"Теарце",pl_tetovo:"Тетово",pl_skopje:"Скопје",pl_airport:"Аеродром Скопје",pl_kosovo:"Косово",pl_gostivar:"Гостивар",pl_other:"Друго",pl_prairport:"Аеродром Приштина",pl_albania:"Албанија",pl_tiairport:"Аеродром Тирана",txi:"Приватните такси во Теарце ве возат до:",tnote:"Потврдете ја цената и местото на подигање при повикот.",son:"Сега отворено",soff:"Затворено",eday:"Секој ден",mts:"Понеделник – сабота",sunc:"Недела: затворено",pp:"по личност",pharm:"Аптека",emt:"Итни случаи",health:"Здравје",clinic:"Клиника",sat:"Сабота",h24:"Отворено 24 часа",gas:"Бензинска пумпа",polst:"Полициска станица Теарце",post:"Пошта Теарце",muni:"Општина Теарце",svc:"Услуги",web:"Веб-страница",seat:"Означено: седиште на општината.",maddr:"Теарце, 1224",newsh:"Најнови наслови",newsd:"Вести од порталите на македонски и албански јазик. Се отвораат на оригиналните страници.",newsx:"Насловите ги избираат автоматски time.mk и fax.al. Tearca Info не презема одговорност за нивната содржина.",newsw:"наслови на македонски",rep:"Пријави грешка",repq:"Погрешна или недостасувачка информација?",chk:"Последна проверка: ",wsrc:"Податоци за времето: ",lic:"Текстот од Википедија и Wikivoyage е адаптиран според лиценцата ",upd:"Ажурирано: ",ld:"Се вчитува…",notices:"Известувања",news:"Вести",dir:"Насоки",asrc:"Извори: Википедија, Wikivoyage и туристички водичи. Работното време и рутите проверете ги пред посета."},
+tr:{title:"Tearca Info",sub:"Sakinler için faydalı bilgiler",home:"Ana sayfa",bus:"Otobüs",weather:"Hava durumu",eat:"Yemek & Kahve",taxi:"Taksi",info:"Bilgi",
+ next:"Sonraki sefer",inm:"Kalan:",min:"dk",tt:"Tearce → Tetovo",tr:"Tetovo → Tearce",wk:"Pazartesi – Cuma",we:"Hafta sonu",
+ sbus:"Tarife örnek verilerdir. Kullanmadan önce işletmeciyle doğrulayın.",none:"Bugün başka sefer yok",tmr:"Yarın ilk sefer",mon:"Pazartesi ilk sefer",
+ co:"Firma",sp:"Hareket noktası",sp_toTetovo:"Tearce Belediyesi",sp_toTearce:"VERO Market",nowe:"Hafta sonu sefer saatleri listelenmemiş. Firmaya sorun.",
+ wt:"Tearce’de hava durumu",now:"Şimdi",today:"Bugün",hi:"En yüksek",lo:"En düşük",tip:"Günün ipucu",days:"Önümüzdeki günler",snap:"Tahmin tarihi: ",wold:"Bu hava durumu verileri güncel değil. Yakında güncellenecek.",
+ c_clear:"Açık",c_cloudy:"Bulutlu",c_partly_cloudy:"Parçalı bulutlu",c_rain:"Yağmur",c_snow:"Kar",
+ h_snow:"Kar geliyor! Sıcak tutan botlar ve bir bere giyin, güzel beyaz manzaranın tadını çıkarın.",
+ h_rain:"Bugün yağmur olabilir, çantanızda bir şemsiye bulundurmak akıllıca olur. Yağmurdan sonra hava tertemiz olur!",
+ h_frost:"Dondurucu bir gün! Kalın giysiler, eldiven ve bere sizi sıcak tutar, sıcak bir çay soğukta daha da güzel gelir.",
+ h_cold:"Serin bir gün. Sıcak bir mont ideal, temiz hava da sizi canlandırır.",
+ h_cool:"Ilıman ve ferah bir hava. Güzel bir yürüyüş için ince bir ceket yeterli.",
+ h_mild:"Harika bir hava! Hafif kıyafetler ve bir gülümseme yeter. Dışarıda yürüyüş için ideal.",
+ h_hot:"Sıcak ve güneşli bir gün! Güneş gözlüğü, şapka ve bol su sizi rahat ettirir.",
+ h_tmr_snow:"Yarın kar bekleniyor: otobüs için biraz erken çıkın ve kış manzarasının keyfini çıkarın.",
+ h_tmr_rain:"Yarın yağmur olabilir: şemsiyeyi kapının yanında hazır tutun.",
+ dishes:"Geleneksel yemekler",places:"Restoranlar ve yemek yerleri",all:"Tümü",sample:"Örnek",noplaces:"Henüz yer yok.",
+ restaurant:"Restoran",grill:"Izgara",bakery:"Fırın",cafe:"Kafe",market:"Market",
+ rt:"Ortak yolculuk",offer:"Yer sunuyorum",need:"Yer arıyorum",from:"Nereden",to:"Nereye",date:"Tarih",time:"Saat",seats:"Koltuk",name:"Ad",phone:"Telefon",post:"Yayınla",
+ share:"WhatsApp’ta paylaş",del:"Sil",call:"Ara",empty:"Henüz ilan yok. İlk ilanı siz verin.",rnote:"İlanlar yalnızca bu cihazda saklanır. Köy gruplarına göndermek için “Paylaş” düğmesini kullanın.",
+ emerg:"Acil durum numaraları",gen:"Genel acil durum",police:"Polis",fire:"İtfaiye",amb:"Ambulans",
+ foot:"© 2026 Tearca Info · Liridon Asani",about:"Tearce hakkında",map:"Haritada aç",rq:"Bugün ne pişireceğinize karar vermediniz mi?",rcta:"Günün tarifine göz atın",rday:"Günün tarifi",rq2:"Taksiye mi ihtiyacınız var? Tearce’deki özel taksiler sizi Tetovo, Gostivar, Üsküp, havalimanları, Kosova ve Arnavutluk’a götürür.",pl_tearce:"Tearce",pl_tetovo:"Tetovo",pl_skopje:"Üsküp",pl_airport:"Üsküp Havalimanı",pl_kosovo:"Kosova",pl_gostivar:"Gostivar",pl_other:"Diğer",pl_prairport:"Priştine Havalimanı",pl_albania:"Arnavutluk",pl_tiairport:"Tiran Havalimanı",txi:"Tearce’deki özel taksiler sizi şu yerlere götürür:",tnote:"Aradığınızda fiyatı ve alış noktasını teyit edin.",son:"Şimdi açık",soff:"Kapalı",eday:"Her gün",mts:"Pazartesi – Cumartesi",sunc:"Pazar: kapalı",pp:"kişi başı",pharm:"Eczane",emt:"Acil",health:"Sağlık",clinic:"Klinik",sat:"Cumartesi",h24:"24 saat açık",gas:"Akaryakıt istasyonu",polst:"Tearce Polis Karakolu",post:"Tearce Postanesi",muni:"Tearce Belediyesi",svc:"Hizmetler",web:"Web sitesi",seat:"Vurgulu: belediye merkezi.",maddr:"Tearce, 1224",newsh:"Son başlıklar",newsd:"Makedonca ve Arnavutça haber sitelerinden başlıklar. Orijinal sitelerde açılır.",newsx:"Başlıklar time.mk ve fax.al tarafından otomatik seçilir. Tearca Info bu içeriklerden sorumlu değildir.",newsw:"Makedonca başlıklar",rep:"Hata bildir",repq:"Yanlış veya eksik bilgi mi var?",chk:"Son kontrol: ",wsrc:"Hava verileri: ",lic:"Vikipedi ve Wikivoyage metinleri şu lisansla uyarlanmıştır: ",upd:"Güncelleme: ",ld:"Yükleniyor…",notices:"Duyurular",news:"Haberler",dir:"Yol tarifi",wg:"Google’da canlı hava",wtx:"Canlı durum için Google’ı açın.",asrc:"Kaynaklar: Vikipedi, Wikivoyage ve turizm listeleri. Çalışma saatlerini ve güzergâhları ziyaretten önce kontrol edin."},
+en:{title:"Tearca Info",sub:"Useful information for residents",home:"Home",bus:"Bus",weather:"Weather",eat:"Food & Coffee",taxi:"Taxi",info:"Info",
+ next:"Next departure",inm:"in",min:"min",tt:"Tearce → Tetovo",tr:"Tetovo → Tearce",wk:"Monday – Friday",we:"Weekend",co:"Company",sp:"Starting point",sp_toTetovo:"Municipality of Tearce",sp_toTearce:"VERO Market",nowe:"No weekend times listed. Ask the operator.",mon:"Monday from",
+ sbus:"Timetable is SAMPLE data. Confirm with the bus operator before relying on it.",none:"No more departures today",tmr:"Tomorrow from",
+ wt:"Weather in Tearce",wtx:"For live conditions open Google.",now:"Now",today:"Today",hi:"High",lo:"Low",tip:"Tip of the day",days:"Coming days",snap:"Forecast snapshot from ",wold:"This weather data is out of date. It will be updated soon.",c_clear:"Clear",c_cloudy:"Cloudy",c_partly_cloudy:"Partly cloudy",c_rain:"Rain",c_snow:"Snow",h_snow:"Snow is on the way, so wear warm boots and a hat, and enjoy the beautiful white scenery!",h_rain:"Rain is possible today, so an umbrella in your bag is a smart idea. Fresh rain makes everything smell lovely!",h_frost:"A frosty day! Warm layers, gloves and a hat will keep you cosy, and a hot tea tastes even better in the cold.",h_cold:"A cool day. A warm jacket is perfect, and the fresh air will wake you up nicely.",h_cool:"Mild and fresh. A light jacket is all you need for a pleasant walk.",h_mild:"Lovely weather! Light clothes and a smile are enough. Great for a walk outside.",h_hot:"A warm sunny day! Sunglasses, a hat and plenty of water will keep you comfortable.",h_tmr_snow:"Snow is expected tomorrow: leave a little earlier for the bus and enjoy the winter views.",h_tmr_rain:"Tomorrow may bring rain: keep an umbrella ready by the door.",wg:"Live weather on Google",ww:"Wind and rain map (Windy)",
+ dishes:"Traditional dishes",places:"Restaurants and places to eat",all:"All",sample:"Sample",noplaces:"No places yet.",
+ restaurant:"Restaurant",grill:"Grill",bakery:"Bakery",cafe:"Café",market:"Market",
+ rt:"Share a ride",offer:"Offering seats",need:"Need a ride",from:"From",to:"To",date:"Date",time:"Time",seats:"Seats",name:"Name",phone:"Phone",post:"Post",
+ share:"Share on WhatsApp",del:"Delete",call:"Call",empty:"No posts yet. Be the first.",rnote:"Posts are saved on this device only. Use Share to send them to your village groups.",
+ emerg:"Emergency numbers",gen:"General emergency",police:"Police",fire:"Fire",amb:"Ambulance",
+ foot:"© 2026 Tearca Info · Liridon Asani",place:"Place",about:"About Tearce",map:"Open in Maps",rq:"Haven’t decided what to cook today?",rcta:"Check today’s recipe",rday:"Today’s recipe",rq2:"Need a taxi? Private taxis in Tearce take you to Tetovo, Gostivar, Skopje, airports, Kosovo and Albania.",pl_tearce:"Tearce",pl_tetovo:"Tetovo",pl_skopje:"Skopje",pl_airport:"Skopje Airport",pl_kosovo:"Kosovo",pl_gostivar:"Gostivar",pl_other:"Other",pl_prairport:"Prishtina Airport",pl_albania:"Albania",pl_tiairport:"Tirana Airport",txi:"Private taxis in Tearce take you to:",tnote:"Confirm the price and pick-up point when you call.",son:"Open now",soff:"Closed",eday:"Every day",mts:"Monday – Saturday",sunc:"Sunday: closed",pp:"per person",pharm:"Pharmacy",emt:"Emergency",health:"Health",clinic:"Clinic",sat:"Saturday",h24:"Open 24 hours",gas:"Gas station",polst:"Police Station Tearce",post:"Post Office Tearce",muni:"Municipality of Tearce",svc:"Services",web:"Website",seat:"Highlighted: municipal seat.",maddr:"Tearcë, 1224",newsh:"Latest headlines",newsd:"Headlines from Macedonian and Albanian news sites. They open on the original sites.",newsx:"Headlines are chosen automatically by time.mk and fax.al. Tearca Info is not responsible for their content.",newsw:"headlines in Macedonian",rep:"Report a mistake",repq:"Wrong or missing information?",chk:"Last checked: ",wsrc:"Weather data: ",lic:"Text from Wikipedia and Wikivoyage is adapted under the licence ",upd:"Updated: ",ld:"Loading…",notices:"Notices",news:"News",dir:"Directions",asrc:"Sources: Wikipedia, Wikivoyage and travel listings. Check opening times and routes before you visit."}
+};
+// ====== APP ======
+const TABS=["home","bus","weather","eat","taxi","health","info"];
+const IC={
+home:'<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/>',
+bus:'<rect x="4" y="3.5" width="16" height="14.5" rx="3"/><path d="M4 11.5h16M7.5 21v-3M16.5 21v-3"/><circle cx="8.2" cy="14.8" r=".5"/><circle cx="15.8" cy="14.8" r=".5"/>',
+cloud:'<path d="M7 19h10.5a3.5 3.5 0 0 0 .3-7 5.5 5.5 0 0 0-10.6 1.3A3 3 0 0 0 7 19z"/>',
+cloudsun:'<circle cx="7.5" cy="7.5" r="2.8"/><path d="M7.5 2v1M2 7.5h1M3.6 3.6l.7.7M11.4 3.6l-.7.7"/><path d="M9.5 20h8a3.2 3.2 0 0 0 .2-6.4 4.6 4.6 0 0 0-8.9 1A2.7 2.7 0 0 0 9.5 20z"/>',
+sun:'<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/>',
+rain:'<path d="M7 15h10.5a3.5 3.5 0 0 0 .3-7 5.5 5.5 0 0 0-10.6 1.3A3 3 0 0 0 7 15z"/><path d="M8 18.5 7 21M12 18.5 11 21M16 18.5 15 21"/>',
+snow:'<path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9"/>',
+food:'<path d="M6 3v6a2.5 2.5 0 0 0 5 0V3M8.5 3v18"/><path d="M17 21V3c-2.2 1.2-3.5 3.6-3.5 7v3H17"/>',
+bakery:'<path d="M5.5 19h13a1.5 1.5 0 0 0 1.5-1.5v-5c1-.7 1.7-1.8 1.7-3A4.5 4.5 0 0 0 17.2 5H6.8A4.5 4.5 0 0 0 2.3 9.5c0 1.2.7 2.3 1.7 3v5A1.5 1.5 0 0 0 5.5 19z"/><path d="M9 9.5l1.5 3M13.5 9.5 15 12.5"/>',
+coffee:'<path d="M5 9h11v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z"/><path d="M16 10.5h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3v2.5M11.5 3v2.5"/>',
+market:'<path d="M5 8h14l-1 11.5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 19.5z"/><path d="M9 11V7a3 3 0 0 1 6 0v4"/>',
+taxi:'<path d="M3.5 15.5v-3l2-5A2 2 0 0 1 7.4 6h9.2a2 2 0 0 1 1.9 1.5l2 5v3z"/><path d="M3.5 12.5h17M10.5 3h3"/><circle cx="7.5" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/>',
+info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.8" r=".6"/>',
+clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+pin:'<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',
+nav:'<path d="M4 11.5 20 4l-7.5 16-1.8-6.7z"/>',
+cash:'<rect x="3" y="6.5" width="18" height="11" rx="2.5"/><circle cx="12" cy="12" r="2.5"/><path d="M6.5 12h.01M17.5 12h.01"/>',
+bulb:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.7.6 1 1.3 1 2.1h5c0-.8.3-1.5 1-2.1A6 6 0 0 0 12 3z"/>',
+pharm:'<rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><path d="M12 8v8M8 12h8"/>',
+alert:'<path d="M12 3.5 2.5 20h19z"/><path d="M12 10v4.5"/><circle cx="12" cy="17.2" r=".5"/>',
+shield:'<path d="M12 3 4.5 6v5.5c0 4.5 3 8 7.5 9.5 4.5-1.5 7.5-5 7.5-9.5V6z"/>',
+flame:'<path d="M12 21c3.3 0 6-2.3 6-5.6 0-2.4-1.3-4-2.6-5.4-.6-.7-1-1.5-1.1-2.6C12.5 8 11.3 9.4 11.2 11.2 9.7 10.6 9.2 9.2 9.3 8 7.1 9.6 6 12.3 6 15.4 6 18.7 8.7 21 12 21z"/>',
+landmark:'<path d="M3 21h18M5 21V10.5M9.7 21V10.5M14.3 21V10.5M19 21V10.5M2.5 10 12 4l9.5 6z"/>',
+mountain:'<path d="M3 20 9.5 9l3.7 6 2.3-3.5L21 20z"/>',
+waves:'<path d="M3 9c2 0 2-1.5 4.5-1.5S10 9 12 9s2.5-1.5 4.5-1.5S19 9 21 9M3 14c2 0 2-1.5 4.5-1.5S10 14 12 14s2.5-1.5 4.5-1.5S19 14 21 14M3 19c2 0 2-1.5 4.5-1.5S10 19 12 19s2.5-1.5 4.5-1.5S19 19 21 19"/>',
+castle:'<path d="M4 21V7h3v2.5h3V7h4v2.5h3V7h3v14zM10 21v-4a2 2 0 0 1 4 0v4"/>',
+music:'<path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>',
+compass:'<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',
+chat:'<path d="M4 20l1.3-4.2A8.2 8.2 0 1 1 8.2 18.7z"/>',
+drop:'<path d="M12 3.5s6 6.2 6 10.5a6 6 0 0 1-12 0C6 9.7 12 3.5 12 3.5z"/>',
+up:'<path d="M12 19V5M6 11l6-6 6 6"/>',
+down:'<path d="M12 5v14M6 13l6 6 6-6"/>'
+};
+IC.weather=IC.cloudsun;
+IC.heart='<path d="M12 20.5C7.5 17.6 4 14.3 4 10.2A4.2 4.2 0 0 1 12 8.1a4.2 4.2 0 0 1 8 2.1c0 4.1-3.5 7.4-8 10.3z"/>';
+IC.mail='<rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m4 8 8 5.5L20 8"/>';
+IC.globe='<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/>';
+IC.news='<path d="M5 4.5h11a1.5 1.5 0 0 1 1.5 1.5v13.5H7a2 2 0 0 1-2-2z"/><path d="M17.5 8.5H19A1.5 1.5 0 0 1 20.5 10v7.5a2 2 0 0 1-2 2h-1"/><path d="M8 8.5h6M8 12h6M8 15.5h3.5"/>';
+IC.fuel='<path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M4 21h12M8 8h4"/><path d="M15 9h2a2 2 0 0 1 2 2v5.5a1.5 1.5 0 0 0 3 0V10l-3-3"/>';
+IC.tpin='<path d="M12 21.5s-7-5.9-7-11.5a7 7 0 0 1 14 0c0 5.6-7 11.5-7 11.5z"/><path d="M8.7 8h6.6M12 8v6.4"/>';
+const NAVIC={home:"home",bus:"bus",weather:"weather",eat:"food",taxi:"taxi",health:"heart",info:"info"};
+function ic(n,z){const s=document.createElement("span");s.className="ico";z=z||20;s.innerHTML='<svg class="i" viewBox="0 0 24 24" width="'+z+'" height="'+z+'" aria-hidden="true">'+(IC[n]||"")+'</svg>';return s}
+const wic=(c,z)=>ic({clear:"sun",cloudy:"cloud",partly_cloudy:"cloudsun",rain:"rain",snow:"snow"}[c]||"cloud",z);
+function lb(a,i,x){a.textContent="";a.append(ic(i,16),document.createTextNode(x));return a}
+function meta(i,x){const e=el("div","meta");e.append(ic(i,16),document.createTextNode(x));return e}
+function stat(i,x){const e=el("span","stat");e.append(ic(i,16),document.createTextNode(x));return e}
+let lang="sq",dir="toTetovo",flt="restaurant",tab="home";
+try{const s=localStorage.getItem("tearce_lang");if(s&&T[s])lang=s;else{const n=(navigator.language||"").slice(0,2);lang=n==="mk"?"mk":n==="tr"?"tr":n==="en"?"en":"sq"}}catch(e){}
+const t=k=>T[lang][k]||k;
+function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function link(href,cls,txt){const a=el("a",cls,txt);a.href=href;if(href.startsWith("https://")||href.startsWith("tel:")){a.target="_blank";a.rel="noopener"}return a}
+const toM=s=>{const p=s.split(":");return +p[0]*60+ +p[1]};
+function sched(d){const n=new Date(),day=n.getDay(),set=(day===0||day===6)?"we":"wk",list=BUS[d][set],m=n.getHours()*60+n.getMinutes();return{set,list,m,rem:list.filter(x=>toM(x)>=m)}}
+function nextLine(d){const s=sched(d);if(!s.rem.length){const w=new Date().getDay();return{txt:t("none"),sub:t(w>=1&&w<=4?"tmr":"mon")+" "+BUS[d].wk[0]}}const x=s.rem[0];return{txt:x,sub:t("inm")+" "+(toM(x)-s.m)+" "+t("min")}}
+function show(){
+  const nt=TABS.includes(location.hash.slice(1))?location.hash.slice(1):"home";if(nt!==tab)window.scrollTo(0,0);tab=nt;
+  TABS.forEach(k=>{$("#"+k).classList.toggle("on",k===tab)});
+  [...document.querySelectorAll("#nav a")].forEach(a=>a.classList.toggle("on",a.dataset.k===tab));
+}
+function $(s){return document.querySelector(s)}
+const REPORT="https://m.me/TearcaInfo";
+function head(){
+  $("#ttl").textContent=t("title");$("#sub").textContent=t("sub");document.title=t("title");document.documentElement.lang=lang;
+  
+  const L=$("#langs");L.textContent="";
+  [["sq","SQ"],["mk","MK"],["tr","TR"],["en","EN"]].forEach(([k,l])=>{const b=el("button",k===lang?"on":"",l);b.onclick=()=>{lang=k;try{localStorage.setItem("tearce_lang",k)}catch(e){}renderAll()};L.append(b)});
+  const N=$("#nav");N.textContent="";
+  TABS.forEach(k=>{const a=link("#"+k,"","");a.append(ic(NAVIC[k],21),el("span","",t(k)));a.dataset.k=k;N.append(a)});
+  $("#foot").textContent=t("foot");
+  const rp=$("#rep");rp.textContent="";rp.append(el("span","mute",t("repq")),lb(link(REPORT,"btn",""),"alert",t("rep")));
+  
+}
+function wxToday(){const n=new Date(),p=x=>String(x).padStart(2,'0'),today=n.getFullYear()+'-'+p(n.getMonth()+1)+'-'+p(n.getDate()),i=WX.days.findIndex(x=>x[0]===today);if(i<0)return null;const d=WX.days[i],fresh=WX.updated===today;return{d,fresh,tp:fresh?WX.cur.t:d[1],c:fresh?WX.cur.c:d[4]}}
+const TIMEMK=l=>({sq:"https://time.mk/ed/al/",en:"https://time.mk/ed/en/"}[l]||"https://time.mk/");
+function newsCard(s){
+  const c=el("div","card"),ah=el("div","ah"),ai=el("div","aic"),cl=el("div",""),a=el("div","acts");
+  ai.append(ic("news",20));cl.append(el("b","",t("news")),el("div","mute",t("newsh")));ah.append(ai,cl);
+  const dd=el("p","mute",t("newsd"));dd.style.margin="12px 0 0";
+  a.append(lb(link(TIMEMK(lang),"btn pri",""),"globe","time.mk"),lb(link("https://fax.al/","btn pri",""),"globe","fax.al"));
+  c.append(ah,dd,a);
+  const W=(typeof CFG!=="undefined"&&CFG.TIME_WIDGET)||"";
+  if(W){
+    const w=el("div",""),cap=el("div","mute","time.mk · "+t("newsw")),f=document.createElement("iframe");
+    w.style.cssText="margin-top:14px;border-top:1px solid var(--line);padding-top:14px";cap.style.marginBottom="8px";
+    f.src=W;f.title="time.mk";f.loading="lazy";f.setAttribute("referrerpolicy","no-referrer");
+    f.style.cssText="display:block;width:100%;max-width:320px;height:400px;border:0;border-radius:12px;background:#fff;margin:0 auto";
+    w.append(cap,f);c.append(w);
+  }
+  const dsc=el("p","mute",t("newsx"));dsc.style.margin="12px 0 0";c.append(dsc);
+  s.append(c);
+}
+function home(){
+  const s=$("#home");s.textContent="";
+  s.append(el("h2","sl",t("next")));
+  const dc=el("div","card dep");
+  ["toTetovo","toTearce"].forEach(d=>{
+    const n=nextLine(d),r=el("div","dr"),ib=el("div","dib"),l=el("div","dl"),rt=el("div","dt"),isT=/^\d/.test(n.txt);
+    ib.append(ic("bus",20));
+    l.append(el("b","",t(d==="toTetovo"?"tt":"tr")),el("div","mute",t("sp")+": "+t("sp_"+d)+" · "+BUS_CO));
+    rt.append(el("div",isT?"big":"none",n.txt),el("div","cdn",n.sub));
+    r.append(ib,l,rt);dc.append(r)});
+  s.append(dc);
+  const w=wxToday();
+  if(w){
+    const a=link("#weather","wx "+w.c,""),r=el("div","r"),l=el("div","");
+    l.append(el("div","m",t(w.fresh?"now":"today")+" · "+t("wt")),el("div","t",w.tp+"°"),el("div","cd",t("c_"+w.c)+" · "+t("hi")+" "+w.d[1]+"° / "+t("lo")+" "+w.d[2]+"°"));
+    r.append(l,wic(w.c,56));
+    const h=el("div","wxh");h.append(ic("bulb",16),el("span","",hint(w.d)));
+    a.append(r,h);s.append(a);
+  }
+  newsCard(s);
+  const rd=el("div","card"),ah=el("div","ah"),ai=el("div","aic"),tl=el("div","");
+  ai.append(ic("taxi",20));tl.append(el("b","",t("taxi")),el("div","mute",t("rq2")));ah.append(ai,tl);rd.append(ah);
+  TAXIS.forEach(x=>{const h=el("div","",x.n+" · "+x.p);h.style.cssText="font-weight:600;margin-top:14px";rd.append(h);x.t.forEach(n=>rd.append(callRow(n)))});
+  s.append(rd);
+}
+function bus(){
+  const s=$("#bus");s.textContent="";
+  if(BUS_SAMPLE)s.append(el("div","warn",t("sbus")));
+  const sg=el("div","seg");
+  ["toTetovo","toTearce"].forEach(d=>{const b=el("button",d===dir?"on":"",t(d==="toTetovo"?"tt":"tr"));b.onclick=()=>{dir=d;bus()};sg.append(b)});
+  s.append(sg);
+  const co=el("div","card"),ah=el("div","ah"),ai=el("div","aic"),cl=el("div","");
+  ai.append(ic("bus",20));cl.append(el("b","",BUS_CO));const ca=lb(link("tel:"+BUS_TEL.replace(/\s/g,""),"btn sm",""),"phone",BUS_TEL),sp=el("div","mute",t("sp")+": "+t("sp_"+dir));sp.style.marginTop="12px";ah.append(ai,cl,ca);co.append(ah,sp);s.append(co);
+  const sc=sched(dir);
+  ["wk","we"].forEach(set=>{
+    s.append(el("h2","sl",t(set)+(set===sc.set?" · "+t("today"):"")));
+    const c=el("div","card"),w=el("div","times");let first=true;
+    BUS[dir][set].forEach(x=>{const cur=set===sc.set,past=cur&&toM(x)<sc.m,nx=cur&&!past&&first;if(nx)first=false;w.append(el("span","time"+(past?" past":"")+(nx?" nx":""),x))});
+    c.append(BUS[dir][set].length?w:el("p","mute",t("nowe")));s.append(c);
+  });
+}
+// Weather snapshot in °C: [date, high, low, precipitation %, condition]. Update this block to refresh.
+let WXL=true;
+let WX={updated:'2026-11-27',cur:{t:8,c:'cloudy'},days:[['2026-11-27',8,5,39,'cloudy'],['2026-11-28',4,-2,60,'snow'],['2026-11-29',-2,-4,45,'cloudy'],['2026-11-30',-1,-6,10,'clear'],['2026-12-01',-3,-10,10,'partly_cloudy'],['2026-12-02',-3,-9,0,'clear'],['2026-12-03',0,-8,5,'clear'],['2026-12-04',2,-5,0,'clear']]};
+try{const c=JSON.parse(localStorage.getItem("tearca_wx")||"null");if(c&&c.days&&c.days.length)WX=c}catch(e){}
+const pt=d=>d[4]==='snow'||(d[1]<=1&&d[3]>=35)?'snow':'rain';
+function hint(d){if(d[3]>=35)return t(pt(d)==='snow'?'h_snow':'h_rain');const h=d[1];return t(h<=0?'h_frost':h<10?'h_cold':h<18?'h_cool':h<27?'h_mild':'h_hot')}
+function weather(){
+  const s=$('#weather');s.textContent='';
+  const p=n=>String(n).padStart(2,'0'),n=new Date(),today=n.getFullYear()+'-'+p(n.getMonth()+1)+'-'+p(n.getDate());
+  const LN={
+    sq:{d:['E diel','E hënë','E martë','E mërkurë','E enjte','E premte','E shtunë'],s:['Die','Hën','Mar','Mër','Enj','Pre','Sht'],m:['janar','shkurt','mars','prill','maj','qershor','korrik','gusht','shtator','tetor','nëntor','dhjetor']},
+    mk:{d:['Недела','Понеделник','Вторник','Среда','Четврток','Петок','Сабота'],s:['Нед','Пон','Вто','Сре','Чет','Пет','Саб'],m:['јануари','февруари','март','април','мај','јуни','јули','август','септември','октомври','ноември','декември']},
+    tr:{d:['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'],s:['Paz','Pzt','Sal','Çar','Per','Cum','Cmt'],m:['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık']},
+    en:{d:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],s:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],m:['January','February','March','April','May','June','July','August','September','October','November','December']}
+  };
+  const fmt=(d,o)=>{const x=new Date(d+'T12:00:00'),L=LN[lang];if(o.weekday==='short')return L.s[x.getDay()];if(o.year)return x.getDate()+' '+L.m[x.getMonth()]+' '+x.getFullYear();return L.d[x.getDay()]+', '+x.getDate()+' '+L.m[x.getMonth()]};
+  const i=WX.days.findIndex(x=>x[0]===today);
+  if(i<0)s.append(WXL?el('p','mute',t('ld')):el('div','warn',t('wold')));
+  else{
+    const d=WX.days[i],fresh=WX.updated===today,tp=fresh?WX.cur.t:d[1],c=fresh?WX.cur.c:d[4];
+    const h=el('div','wx '+c),r=el('div','r'),l=el('div','');
+    l.append(el('div','m',t(fresh?'now':'today')+' · '+fmt(today,{weekday:'long',day:'numeric',month:'long'})),el('div','t',tp+'°'),el('div','cd',t('c_'+c)));
+    r.append(l,wic(c,64));
+    const st=el('div','stats');st.append(stat('up',t('hi')+' '+d[1]+'°'),stat('down',t('lo')+' '+d[2]+'°'));if(d[3]>=20)st.append(stat('drop',d[3]+'%'));
+    h.append(r,st);s.append(h);
+    const tip=el('div','tip'),tb=el('div','');tb.append(el('b','',t('tip')),el('div','',hint(d)));tip.append(ic('bulb',22),tb);s.append(tip);
+    const nx=WX.days[i+1];
+    if(nx&&nx[3]>=40){const k=el('div','tip'),kb=el('div','');kb.append(el('div','',t(pt(nx)==='snow'?'h_tmr_snow':'h_tmr_rain')));k.append(wic(pt(nx),22),kb);s.append(k)}
+    s.append(el('h2','sl',t('days')));
+    const dc=el('div','days');
+    WX.days.slice(i).forEach(x=>{const e=el('div','dc');e.append(el('span','',fmt(x[0],{weekday:'short'})),wic(x[4],26),el('b','',x[1]+'°'),el('span','lo',x[2]+'°'));if(x[3]>=35){const pr=el('span','pr');pr.append(ic('drop',12),document.createTextNode(x[3]+'%'));e.append(pr)}dc.append(e)});
+    s.append(dc);
+  }
+  s.append(el('p','mute',WX.live?t('upd')+fmt(WX.updated,{day:'numeric',month:'long',year:'numeric'})+(WX.time?' '+WX.time:''):t('snap')+fmt(WX.updated,{day:'numeric',month:'long',year:'numeric'})));
+  if(WX.live){const sp=el('p','mute',t('wsrc')),a=link('https://open-meteo.com/','','Open-Meteo.com');a.style.color='var(--acc)';sp.style.marginTop='-6px';sp.append(a);s.append(sp)}
+}
+const ICO={restaurant:"food",bakery:"bakery",cafe:"coffee",market:"market"};
+function openNow(p){if(!p.h)return null;const n=new Date(),d=n.getDay(),m=n.getHours()*60+n.getMinutes(),hh=p.h.split("-"),o=toM(hh[0]),c=toM(hh[1]),cl=p.c||[],op=x=>!cl.includes(x);return c>o?(op(d)&&m>=o&&m<c):((op(d)&&m>=o)||(op((d+6)%7)&&m<c))}
+function eat(){
+  const s=$("#eat");s.textContent="";
+  const sg=el("div","seg cat");
+  ["restaurant","bakery","cafe","market"].forEach(k=>{const b=el("button",k===flt?"on":"","");b.append(ic(ICO[k],22),document.createTextNode(t(k)));b.onclick=()=>{flt=k;eat()};sg.append(b)});
+  s.append(sg);
+  const L=PLACES.filter(p=>p.t===flt);
+  if(!L.length)s.append(el("p","mute",t("noplaces")));
+  L.forEach(p=>{
+    const c=el("div","card"),r=el("div","row");
+    r.append(el("b","",lang==="mk"&&p.nm?p.nm:p.n));
+    const o=openNow(p);if(o!==null)r.append(el("span","badge"+(o?" o":""),t(o?"son":"soff")));
+    c.append(r);
+    if(p.a)c.append(meta("pin",p.a));
+    if(p.h){c.append(meta("clock",(p.c&&p.c.length?t("mts"):t("eday"))+" · "+p.h.replace("-","–")));if(p.c&&p.c.includes(0))c.append(meta("clock",t("sunc")))}
+    if(p.pr)c.append(meta("cash","MKD "+p.pr+" · "+t("pp")));
+    const a=el("div","acts");
+    if(p.p)a.append(lb(link("tel:"+p.p.replace(/[^\d+]/g,""),"btn pri",""),"phone",p.p));
+    if(p.t==="restaurant")a.append(lb(link("https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(p.m||p.n+" Tearce, North Macedonia"),"btn",""),"nav",t("dir")));
+    if(a.children.length)c.append(a);
+    s.append(c)});
+}
+const TAXIS=[{n:"MUZO TAXI",p:"Muzafer Mustafi",t:["+389 71 658 984","+389 71 595 713"]}];
+const TAXI_TO=["tetovo","gostivar","skopje","airport","kosovo","prairport","albania","tiairport"];
+function callRow(n){const d=n.replace(/\D/g,""),a=el("div","acts");a.append(lb(link("tel:+"+d,"btn pri",""),"phone",n),lb(link("https://wa.me/"+d,"btn",""),"chat","WhatsApp"));return a}
+function taxi(){
+  const s=$("#taxi");s.textContent="";
+  s.append(el("h2","sl",t("txi")));
+  const c0=el("div","card"),w=el("div","times");
+  TAXI_TO.forEach(k=>w.append(el("span","time",t("pl_"+k))));
+  c0.append(w);s.append(c0);
+  TAXIS.forEach(x=>{const c=el("div","card"),ah=el("div","ah"),ai=el("div","aic"),cl=el("div","");ai.append(ic("taxi",20));cl.append(el("b","",x.n),el("div","mute",x.p));ah.append(ai,cl);c.append(ah);x.t.forEach(n=>c.append(callRow(n)));s.append(c)});
+  s.append(el("p","mute",t("tnote")));
+}
+const CLINICS=[
+  {n:"Medicana",nm:"Медикана",p:"044 382 002",e:"pzumedikana@hotmail.com",ln:[["wk","08:00–20:00"],["sat","08:00–13:00"],["sunc",""]],sch:[null,"08:00-20:00","08:00-20:00","08:00-20:00","08:00-20:00","08:00-20:00","08:00-13:00"]},
+  {n:"General Medicine Practice Dr. Majlinda",n_sq:"Ordinanca e mjekësisë së përgjithshme Dr. Majlinda",nm:"Ординација по општа медицина Д-р Мајлинда",n_tr:"Dr. Majlinda Genel Tıp Muayenehanesi",p:"+389 44 381 072; +389 70 358 111",e:"pzulindamedika@gmail.com",ln:[["wk","08:00–18:00"]],sch:[null,"08:00-18:00","08:00-18:00","08:00-18:00","08:00-18:00","08:00-18:00",null]}
+];
+const PHARM=[
+  {n:"Dea Farm",nm:"Деа Фарм",p:"044 381 720",e:"dea_farm@yahoo.com",ln:[["mts","08:00–23:00"]],sch:[null,"08:00-23:00","08:00-23:00","08:00-23:00","08:00-23:00","08:00-23:00","08:00-23:00"]},
+  {n:"Herba Pharm",nm:"Херба Фарм",p:"+389 71 224 497",a:"At the Health Clinic, Tearce",a_sq:"Te Ambulanta Shëndetësore, Tearcë",a_mk:"Кај Здравствената амбуланта, Теарце",a_tr:"Sağlık Ocağı’nda, Tearce",ln:[["wk","08:00–20:00"],["sat","08:00–14:00"],["sunc",""]],sch:[null,"08:00-20:00","08:00-20:00","08:00-20:00","08:00-20:00","08:00-20:00","08:00-14:00"]}
+];
+const GAS=[{n:"Studjesa Petrol 93",nm:"Студјеса Петрол 93",p:"+389 71 209 222",m:"https://www.google.com/maps/dir/?api=1&destination=42.0769805%2C21.0624751&destination_place_id=ChIJf72JBrP1UxMRN4021LkvjiE"}];
+const nmx=x=>x["n_"+lang]||(lang==="mk"&&x.nm)||x.n;
+function openSch(sc){const n=new Date(),x=sc[n.getDay()];if(!x)return false;const a=x.split("-"),m=n.getHours()*60+n.getMinutes();return m>=toM(a[0])&&m<toM(a[1])}
+const phn=n=>{const q=String(n).replace(/[^\d+]/g,"");return q.startsWith("+")?q:q.startsWith("00")?"+"+q.slice(2):"+389"+q.replace(/^0/,"")};
+function hcard(x,icon,sub){
+  const o=x.sch?openSch(x.sch):null,c=el("div","card"),ah=el("div","ah"),ai=el("div","aic"),cl=el("div","");
+  ai.append(ic(icon,20));cl.append(el("b","",nmx(x)),el("div","mute",t(sub)));ah.append(ai,cl);
+  if(o!==null){const bd=el("span","badge"+(o?" o":""),t(o?"son":"soff"));bd.style.marginLeft="auto";ah.append(bd)}
+  c.append(ah);
+  const rows=[];const ad=x["a_"+lang]||x.a;if(ad)rows.push(["pin",ad,0]);(x.ln||[]).forEach((l,i)=>rows.push(["clock",l[1]?t(l[0])+" · "+l[1]:t(l[0]),i>0]));
+  rows.forEach((r,i)=>{const m=meta(r[0],r[1]);if(i===0)m.style.marginTop="14px";if(r[2])m.firstChild.style.visibility="hidden";c.append(m)});
+  const a=el("div","acts");
+  String(x.p).split(/\s*;\s*/).filter(Boolean).forEach(n=>a.append(lb(link("tel:"+phn(n),"btn pri",""),"phone",n)));
+  if(x.e)a.append(lb(link("mailto:"+x.e,"btn",""),"mail",x.e));
+  c.append(a);return c;
+}
+function health(){
+  const s=$("#health");s.textContent="";
+  s.append(el("h2","sl",t("clinic")));CLINICS.forEach(x=>s.append(hcard(x,"heart","clinic")));
+  s.append(el("h2","sl",t("pharm")));PHARM.forEach(x=>s.append(hcard(x,"pharm","pharm")));
+}
+let itab="emerg";
+const wkS=a=>[null,a,a,a,a,a,null];
+const POLICE={k:"polst",i:"shield",p:"+389 44 381 092",h24:1,m:"https://www.google.com/maps/dir/?api=1&destination=42.075509%2C21.0512474&destination_place_id=ChIJH5cbJq_1UxMRcRmzxa8i2d4"};
+const POST={k:"post",i:"mail",p:"+389 44 381 001",ln:[["wk","08:00–15:00"],["sat","08:00–13:00"],["sunc",""]],sch:[null,"08:00-15:00","08:00-15:00","08:00-15:00","08:00-15:00","08:00-15:00","08:00-13:00"],m:"https://www.google.com/maps/dir/?api=1&destination=42.0746064%2C21.052331&destination_place_id=ChIJN-bzQwD1UxMRxNA8RcaMf6k"};
+const MUNI_C={k:"muni",i:"landmark",p:"+389 44 381 336",e:"komunatearce@tearce.gov.mk",a:"maddr",web:"https://www.tearce.gov.mk/?lang=en",ln:[["wk","08:00–16:00"]],sch:wkS("08:00-16:00")};
+const MUNI={
+sq:{t:"Komuna e Tearcës",p:"Komuna e Tearcës (maqedonisht: Општина Теарце) është komunë rurale në veriperëndim të Maqedonisë së Veriut, në Rajonin Statistikor të Pollogut. Qendra administrative është fshati Tearcë (kodi postar 1224).",r:[["Sipërfaqja","136,54 km² (rikrijuar si komunë në vitin 1996)"],["Popullsia","17.694 (regjistrimi i vitit 2021)"],["Strukturë etnike","Shqiptarë 83,1%, maqedonas 11,95%, turq 2,16%"],["Kufijtë","Kosova (veri), Jegunovcë (lindje dhe jug), Tetova (perëndim)"],["Kodi postar","1224"],["Prefiksi telefonik","044"],["Targat e automjeteve","TE"],["Zona orare","UTC+1 (CET)"]],vt:"Fshatrat e komunës (13)",v:["Tearcë","Brezna","Dobroshti","Gllogja","Jelloshniku","Leshka","Nepreshteni","Nerashti","Odri","Përca","Përshefca","Sllatina","Varvara"]},
+mk:{t:"Општина Теарце",p:"Општина Теарце (албански: Komuna e Tearcës) е рурална општина во северозападна Северна Македонија, во Полошкиот статистички регион. Административен центар е селото Теарце (поштенски број 1224).",r:[["Површина","136,54 км² (повторно востановена како општина во 1996 година)"],["Население","17.694 (попис од 2021)"],["Структура","Албанци 83,1%, Македонци 11,95%, Турци 2,16%"],["Граници","Косово (север), Јегуновце (исток и југ), Тетово (запад)"],["Поштенски број","1224"],["Повикувачки број","044"],["Регистарски таблички","ТЕ"],["Временска зона","UTC+1 (средноевропско време)"]],vt:"Села во општината (13)",v:["Теарце","Брезно","Доброште","Глоѓи","Јелошник","Лешок","Непроштено","Нераште","Одри","Првце","Пршевце","Слатино","Варвара"]},
+tr:{t:"Tearce Belediyesi",p:"Tearce Belediyesi (Makedonca: Општина Теарце; Arnavutça: Komuna e Tearcës), Kuzey Makedonya’nın kuzeybatısında, Polog İstatistik Bölgesi’nde yer alan kırsal bir belediyedir. İdari merkezi Tearce köyüdür (posta kodu 1224).",r:[["Yüzölçümü","136,54 km² (1996’da yeniden belediye olarak kuruldu)"],["Nüfus","17.694 (2021 sayımı)"],["Etnik yapı","Arnavutlar %83,1, Makedonlar %11,95, Türkler %2,16"],["Sınırlar","Kosova (kuzey), Jegunovce (doğu ve güney), Tetovo (batı)"],["Posta kodu","1224"],["Alan kodu","044"],["Araç plakası","TE"],["Saat dilimi","UTC+1 (Orta Avrupa Saati)"]],vt:"Belediyeye bağlı köyler (13)",v:["Tearce","Brezna","Dobroşte","Gllogja","Jelloşniku","Leşka","Nepreşteni","Nereşti","Odri","Perca","Perşefca","Sllatina","Varvara"]},
+en:{t:"Municipality of Tearce",p:"Tearce Municipality (Macedonian: Општина Теарце; Albanian: Komuna e Tearcës) is a rural municipality in north-western North Macedonia, in the Polog Statistical Region. Its administrative seat is the village of Tearce (postal code 1224).",r:[["Area","136.54 km² (re-established as a municipality in 1996)"],["Population","17,694 (2021 census)"],["Residents","Albanians 83.1%, Macedonians 11.95%, Turks 2.16%"],["Borders","Kosovo (north), Jegunovce (east and south), Tetovo (west)"],["Postal code","1224"],["Area code","044"],["Vehicle plates","TE"],["Time zone","UTC+1 (CET)"]],vt:"Villages (13)",v:["Tearce","Brezna","Dobroshti","Gllogja","Jelloshniku","Leshka","Nepreshteni","Nerashti","Odri","Përca","Përshefca","Sllatina","Varvara"]}
+};
+function svcCard(x){
+  const c=el("div","card"),ah=el("div","ah"),ai=el("div","aic"),cl=el("div",""),a=el("div","acts");
+  ai.append(ic(x.i,20));cl.append(el("b","",t(x.k)));ah.append(ai,cl);
+  let bd=null;
+  if(x.h24)bd=el("span","badge o",t("h24"));
+  else if(x.sch){const o=openSch(x.sch);bd=el("span","badge"+(o?" o":""),t(o?"son":"soff"))}
+  if(bd){bd.style.marginLeft="auto";ah.append(bd)}
+  c.append(ah);
+  const rows=[];
+  if(x.a)rows.push(meta("pin",t(x.a)));
+  
+  if(x.ln)x.ln.forEach(l=>rows.push(meta("clock",l[1]?t(l[0])+" · "+l[1]:t(l[0]))));
+  let prev=null;
+  rows.forEach((m,i)=>{if(i===0)m.style.marginTop="14px";else if(prev==="clock"&&m.firstChild.className==="ico"&&x.ln&&i>(x.a?1:0))m.firstChild.style.visibility="hidden";prev="clock";c.append(m)});
+  a.append(lb(link("tel:"+x.p.replace(/\s/g,""),"btn pri",""),"phone",x.p));
+  if(x.e)a.append(lb(link("mailto:"+x.e,"btn",""),"mail",x.e));
+  if(x.web)a.append(lb(link(x.web,"btn",""),"globe",t("web")));
+  if(x.m)a.append(lb(link(x.m,"btn",""),"nav",t("dir")));
+  c.append(a);return c;
+}
+function gasCards(s){
+  GAS.forEach(x=>{const c=el("div","card"),ah=el("div","ah"),ai=el("div","aic"),cl=el("div",""),a=el("div","acts"),bd=el("span","badge o",t("h24"));
+    ai.append(ic("fuel",20));cl.append(el("b","",nmx(x)),el("div","mute",t("gas")));bd.style.marginLeft="auto";ah.append(ai,cl,bd);
+    a.append(lb(link("tel:"+x.p.replace(/\s/g,""),"btn pri",""),"phone",x.p),lb(link(x.m,"btn",""),"nav",t("dir")));
+    c.append(ah,a);s.append(c)});
+}
+function info(){
+  const s=$("#info");s.textContent="";
+  const sg=el("div","seg");
+  [["emerg","emt"],["svc","svc"],["about","about"]].forEach(([k,l])=>{const b=el("button",k===itab?"on":"",t(l));b.onclick=()=>{itab=k;info()};sg.append(b)});
+  s.append(sg);
+  if(itab==="about")return about();
+  if(itab==="svc"){s.append(svcCard(MUNI_C),svcCard(POST));gasCards(s);return}
+  s.append(el("h2","sl",t("emerg")));
+  const g=el("div","emg");g.style.marginBottom="12px";
+  [["112","gen","alert"],["192","police","shield"],["193","fire","flame"],["194","amb","pharm"]].forEach(([n,k,i])=>{const a=link("tel:"+n,"","");a.append(ic(i,22),el("b","",n),el("span","l",t(k)));g.append(a)});
+  s.append(g,svcCard(POLICE));
+}
+const ABOUT={
+sq:[
+["📍 Tearca me pak fjalë","Tearca është një fshat rreth 12 km në verilindje të Tetovës, në veriperëndim të Maqedonisë së Veriut, rreth 15 km nga kufiri me Kosovën. Është qendra e Komunës së Tearcës (rreth 17.700 banorë, regjistrimi i vitit 2021) në rajonin e Pollogut dhe lidhet me Tetovën me rrugën B-405. Në shekullin XIX ishte një fshat tregtar me rreth 40 dyqane.","Tearcë, North Macedonia"],
+["⛪ Manastiri i Leshkës","Manastiri është vendi më i njohur shpirtëror i zonës së Tetovës, i themeluar në vitin 1321 në fshatin Leshka. Kisha e Shën Mërisë (1326) është më e vjetra, një kishë e bukur në stil bizantin me tri shtresa afreskesh; kisha kryesore i kushtohet Shën Atanasit. Manastiri u restaurua në vitin 2007 dhe ka restorant e strehim për vizitorët (kontrolloni paraprakisht).","Lešok Monastery"],
+["🏛️ Kisha e Shën Gjon Teologut","Një kishë e vogël prej guri e shekullit XIII në Otušište, sot pjesë e fshatit Tearcë. Një ndalesë e qetë për dashamirët e historisë.",""],
+["🏞️ Liqenet e Dobroshtit","Dy liqene akullnajorë të Maleve të Sharrit mbi fshatin Dobroshti: liqeni i sipërm është më i madh dhe ndodhet rreth 40 m mbi liqenin e poshtëm. Një itinerar i njohur nis nga Jelloshniku; sipas përshkrimeve të itinerareve është një ecje e vështirë rreth 12 km (5–6 orë) me pamje nga Luboteni.","Dobroshte Lakes"],
+["⛰️ Kishat e Jelloshnikut","Fshati Jelloshnik, sot pa banorë të përhershëm, ka Kishën e Shën Mërisë (1872) me afreske dhe ikona të rëndësishme, dhe Kishën e Lajmërimit (1913), të ndërtuar pjesërisht në shkëmb.","Jeloshnik, Tearce"],
+["🥾 Malet e Sharrit dhe Luboteni","Tearca shtrihet në këmbët e Maleve të Sharrit, të njohur për majat mbi 2.000 m, rreth 70 liqene akullnajorë (“sytë e malit”) dhe pyje. Zona e Parkut Kombëtar të Sharrit është rreth 18 km larg, dhe Luboteni është një nga ecjet klasike të rajonit. Vera është koha më e mirë për ecje, ndërsa bora në lartësi mund të qëndrojë deri në fillim të verës.","Shar Mountains"],
+["🏰 Pranë, në Tetovë","Tetova është vetëm rreth 12 km larg. Vizitoni Kalanë e Tetovës (rreth 10 km nga Tearca sipas listimeve turistike), Xhaminë e Larme (Šarena Džamija) dhe zonën e skijimit dhe ecjes Popova Shapka.","Tetovo Fortress"],
+["🎶 Ngjarje","Çdo gusht, rreth festës së Fjetjes së Shën Mërisë, në Manastirin e Leshkës mbahet Tetovo Folk Fest, festival i muzikës popullore maqedonase. Datat mund të ndryshojnë, kontrolloni para udhëtimit.",""],
+["💡 Këshilla për vizitorët","Monedha: denari maqedonas (MKD). Zona orare: ora e Evropës Qendrore (UTC+1, në verë UTC+2). Gjuhët: flitet shqip, maqedonisht dhe turqisht. Moti: mesatarisht koha më e nxehtë është fillimi i gushtit, muajt më me shi janë maji dhe qershori, dhe dimri është i ftohtë. Vishuni me modesti në kisha dhe xhami, dhe për ecje në mal merrni ujë, këpucë të forta dhe lajmëroni dikë për itinerarin tuaj. Autobusi Tearcë – Tetovë: shihni skedën “Autobusi”.",""]
+],
+mk:[
+["📍 Теарце накратко","Теарце е село околу 12 км североисточно од Тетово, во северозападна Северна Македонија, на околу 15 км од границата со Косово. Тоа е седиште на Општина Теарце (околу 17.700 жители, попис од 2021) во Полошкиот регион, а со Тетово го поврзува патот Б-405. Во 19 век беше трговско село со околу 40 дуќани.","Теарце, North Macedonia"],
+["⛪ Лешочки манастир","Манастирот е најпознатото духовно место во Тетовско, основан во 1321 година во селото Лешок. Црквата „Света Богородица“ (1326) е најстарата — убава црква во византиски стил со три слоја фрески; главната црква е посветена на Свети Атанасиј. Манастирот е обновен во 2007 година и има ресторан и конаци за посетители (проверете однапред).","Lešok Monastery"],
+["🏛️ Црква „Свети Јован Богослов“","Мала камена црква од 13 век во Отушиште, денес дел од селото Теарце. Мирна станица за љубителите на историјата.",""],
+["🏞️ Доброшки езера","Две глацијални езера на Шар Планина над селото Доброште: горното е поголемо и е околу 40 м над долното. Позната патека започнува од Јелошник; според описите на рутите е тешка пешачка тура од околу 12 км (5–6 часа) со поглед кон Љуботен.","Dobroshte Lakes"],
+["⛰️ Цркви во Јелошник","Селото Јелошник, денес без постојани жители, има црква „Света Богородица“ (1872) со значајни фрески и икони и црква „Благовештение“ (1913), делумно изградена во карпа.","Jeloshnik, Tearce"],
+["🥾 Шар Планина и Љуботен","Теарце лежи во подножјето на Шар Планина, позната по врвови над 2.000 м, околу 70 глацијални езера („горски очи“) и шуми. Подрачјето на Националниот парк Шар Планина е на околу 18 км, а Љуботен е една од класичните тури во регионот. Летото е најдобро за планинарење, а снегот на повисоките делови може да остане до почетокот на летото.","Shar Mountains"],
+["🏰 Блиску, во Тетово","Тетово е оддалечено само околу 12 км. Посетете ја Тетовската тврдина (околу 10 км од Теарце според туристички водичи), Шарената џамија и скијачко-планинарската зона Попова Шапка.","Tetovo Fortress"],
+["🎶 Настани","Секој август, околу празникот Успение на Пресвета Богородица, во Лешочкиот манастир се одржува Тетовски фолк фест, фестивал на македонска народна музика. Датумите може да се менуваат, проверете пред патување.",""],
+["💡 Совети за посетители","Валута: македонски денар (МКД). Временска зона: средноевропско време (UTC+1, во лето UTC+2). Јазици: се зборува албански, македонски и турски. Клима: во просек најтопло е почетокот на август, најдождливи се мај и јуни, а зимата е студена. Облечете се скромно во цркви и џамии, а за планинарење понесете вода, цврсти чевли и кажете некому по која рута одите. Автобус Теарце – Тетово: видете го табот „Автобус“.",""]
+],
+tr:[
+["📍 Tearce’ye kısa bakış","Tearce, Tetovo’nun yaklaşık 12 km kuzeydoğusunda, Kuzey Makedonya’nın kuzeybatısında, Kosova sınırına yaklaşık 15 km uzaklıkta bir köydür. Polog bölgesindeki Tearce Belediyesi’nin merkezidir (2021 sayımına göre yaklaşık 17.700 kişi) ve Tetovo’ya B-405 karayoluyla bağlanır. 19. yüzyılda yaklaşık 40 dükkânlı hareketli bir ticaret köyüydü.","Tearce, North Macedonia"],
+["⛪ Leşok Manastırı","Leşok Manastırı, Tetovo çevresinin en bilinen manevi mekânıdır; 1321 yılında Leşok köyünde kurulmuştur. Meryem Ana Kilisesi (1326) en eskisidir; üç katman fresk içeren güzel bir Bizans tarzı kilisedir. Ana kilise Aziz Atanasios’a adanmıştır. Manastır 2007’de restore edilmiştir; restoranı ve ziyaretçiler için konaklama imkânı bulunur (önceden kontrol edin).","Lešok Monastery"],
+["🏛️ Aziz Yuhanna Kilisesi","Otuşişte’de, bugün Tearce köyünün bir parçası olan, 13. yüzyıldan kalma küçük bir taş kilise. Tarih meraklıları için sakin bir durak.",""],
+["🏞️ Dobroşte Gölleri","Şar Dağları’nda, Dobroşte köyünün üzerinde yer alan iki buzul gölü: üstteki göl daha büyüktür ve alttaki gölün yaklaşık 40 m üzerindedir. Popüler bir yürüyüş rotası Jeloşnik’ten başlar; güzergâh listelerine göre yaklaşık 12 km (5–6 saat) süren zorlu bir yürüyüştür ve Ljuboten Dağı manzarası sunar.","Dobroshte Lakes"],
+["⛰️ Jeloşnik kiliseleri","Bugün kalıcı sakini olmayan Jeloşnik köyünde, önemli fresk ve ikonlara sahip Meryem Ana Kilisesi (1872) ile kayanın içine kısmen inşa edilmiş Müjde Kilisesi (1913) bulunur.","Jeloshnik, Tearce"],
+["🥾 Şar Dağları ve Ljuboten","Tearce, 2.000 m’yi aşan zirveleri, yaklaşık 70 buzul gölü (“dağın gözleri”) ve ormanlarıyla bilinen Şar Dağları’nın eteğinde yer alır. Şar Dağları Milli Parkı bölgesi yaklaşık 18 km uzaktadır; Ljuboten, bölgenin klasik yürüyüşlerinden biridir. Yürüyüş için en iyi mevsim yazdır; yüksek yerlerde kar yaz başına kadar kalabilir.","Shar Mountains"],
+["🏰 Yakında, Tetovo’da","Tetovo yalnızca yaklaşık 12 km uzaklıktadır. Tetovo Kalesi’ni (turizm listelerine göre Tearce’ye yaklaşık 10 km), Alaca Camii’ni (Šarena Džamija) ve Popova Şapka kayak ve yürüyüş bölgesini ziyaret edin.","Tetovo Fortress"],
+["🎶 Etkinlikler","Her yıl ağustosta, Meryem Ana’nın Göğe Alınışı bayramı civarında, Leşok Manastırı’nda Makedon halk müziği festivali Tetovo Folk Fest düzenlenir. Tarihler değişebilir, yola çıkmadan önce kontrol edin.",""],
+["💡 Ziyaretçi ipuçları","Para birimi: Makedon denarı (MKD). Saat dilimi: Orta Avrupa Saati (UTC+1, yazın UTC+2). Diller: Arnavutça, Makedonca ve Türkçe konuşulur. İklim: ortalama olarak en sıcak dönem ağustos başıdır, en yağışlı aylar mayıs ve haziran, kış ise soğuktur. Kilise ve camilerde mütevazı giyinin; dağ yürüyüşlerinde yanınıza su ve sağlam ayakkabı alın, güzergâhınızı birine haber verin. Tearce – Tetovo otobüsü: “Otobüs” sekmesine bakın.",""]
+],
+en:[
+["📍 Tearce at a glance","Tearce is a village about 12 km north-east of Tetovo in north-western North Macedonia, roughly 15 km from the Kosovo border. It is the seat of Tearce Municipality (about 17,700 residents, 2021 census) in the Polog region, and the B-405 road links it to Tetovo. In the 19th century it was a busy trading village with around 40 shops.","Tearce, North Macedonia"],
+["⛪ Lešok Monastery","Lešok Monastery is the best-known spiritual site of the Tetovo area, founded in 1321 in the village of Lešok. The Church of the Virgin Mary (1326) is the oldest, a fine Byzantine-style church with three layers of frescoes; the main church is dedicated to St. Athanasius. The monastery was restored in 2007 and has a restaurant and lodging for visitors (check in advance).","Lešok Monastery"],
+["🏛️ St. John the Theologian Church","A tiny stone church from the 13th century in Otušište, today part of Tearce village. A quiet stop for history lovers.",""],
+["🏞️ Dobrošte Lakes","Two glacial lakes of the Šar Mountains above the village of Dobrošte: the Upper Lake is larger and lies about 40 m above the Lower Lake. A popular hike starts from Jelošnik; route listings describe it as a demanding walk of about 12 km (5–6 hours) with views of Mount Ljuboten.","Dobroshte Lakes"],
+["⛰️ Jelošnik churches","The village of Jelošnik, without permanent residents today, has the Church of the Virgin Mary (1872) with notable frescoes and icons, and the Church of the Annunciation (1913), built partly into the rock.","Jeloshnik, Tearce"],
+["🥾 Šar Mountains and Ljuboten","Tearce sits at the foot of the Šar Mountains, known for peaks above 2,000 m, around 70 glacial lakes (the “mountain eyes”) and forests. The Šar Mountains National Park area is about 18 km away, and Mount Ljuboten is one of the region’s classic hikes. Summer is best for hiking, and snow can stay on the high ground into early summer.","Shar Mountains"],
+["🏰 Nearby in Tetovo","Tetovo is only about 12 km away. Visit Tetovo Fortress (about 10 km from Tearce according to travel listings), the Painted Mosque (Šarena Džamija) and the Popova Šapka ski and hiking area.","Tetovo Fortress"],
+["🎶 Events","Each August, around the Dormition holiday, Lešok Monastery hosts the Tetovo Folk Fest, a festival of Macedonian folk music. Dates can change, so check before you travel.",""],
+["💡 Tips for visitors","Currency: Macedonian denar (MKD). Time zone: Central European Time (UTC+1, UTC+2 in summer). Languages: Albanian, Macedonian and Turkish are spoken. Weather: on average the hottest time is early August, the wettest months are May and June, and winters are cold. Dress modestly in churches and mosques, and for mountain hikes take water, sturdy shoes and tell someone your route. Bus Tearce – Tetovo: see the Bus tab.",""]
+]};
+function muniCards(s){
+  const m=MUNI[lang],c=el("div","card"),ah=el("div","ah"),ai=el("div","aic");
+  ai.append(ic("landmark",20));ah.append(ai,el("b","",m.t));c.append(ah,el("p","",m.p));
+  m.r.forEach(r=>{const k=el("div","kv");k.append(el("span","",r[0]),el("b","",r[1]));c.append(k)});
+  s.append(c);
+  const v=el("div","card"),vh=el("div","ah"),vi=el("div","aic"),w=el("div","times"),cp=el("p","mute","");
+  vi.append(ic("pin",20));vh.append(vi,el("b","",m.vt));w.style.marginTop="14px";
+  m.v.forEach((n,i)=>w.append(el("span","time"+(i===0?" nx":""),n)));
+  cp.textContent=t("seat");cp.style.margin="12px 0 0";v.append(vh,w,cp);s.append(v);
+}
+function about(){
+  const s=$("#info"),M={"📍":"pin","⛪":"landmark","🏛":"landmark","🏞":"waves","⛰":"mountain","🥾":"compass","🏰":"castle","🎶":"music","💡":"bulb"};
+  ABOUT[lang].forEach((x,i)=>{
+    const c=el("div","card"),ah=el("div","ah"),ai=el("div","aic");
+    ai.append(ic(M[String.fromCodePoint(x[0].codePointAt(0))]||"pin",20));
+    ah.append(ai,el("b","",x[0].replace(/^\S+\s+/,"")));
+    c.append(ah,el("p","",x[1]));
+    if(x[2]){const a=el("div","acts");a.append(lb(link("https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(x[2]),"btn",""),"pin",t("map")));c.append(a)}
+    s.append(c);
+    if(i===0)muniCards(s)});
+  {const sp=el("p","mute",t("asrc")),lp=el("p","mute",t("lic")),cc=link("https://creativecommons.org/licenses/by-sa/4.0/","","CC BY-SA 4.0");cc.style.color="var(--acc)";lp.style.marginTop="-6px";lp.append(cc);s.append(sp,lp)}
+}
+function renderAll(){head();home();bus();weather();eat();taxi();health();info();show()}
+window.addEventListener("hashchange",show);
+renderAll();
+// ====== LIVE WEATHER (Open-Meteo, free, no key). Works when the page is hosted on your own site. ======
+const WMO=c=>c<=1?"clear":c===2?"partly_cloudy":(c===3||c===45||c===48)?"cloudy":((c>=71&&c<=77)||c===85||c===86)?"snow":"rain";
+async function loadWeather(){
+  try{
+    const r=await fetch("https://api.open-meteo.com/v1/forecast?latitude=42.077&longitude=21.052&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Europe%2FSkopje&forecast_days=8");
+    if(!r.ok)throw new Error("weather");
+    const j=await r.json(),D=j.daily;
+    const days=D.time.map((d,k)=>[d,Math.round(D.temperature_2m_max[k]),Math.round(D.temperature_2m_min[k]),Math.round(D.precipitation_probability_max[k]||0),WMO(D.weather_code[k])]);
+    const ct=(j.current&&j.current.time)||"";
+    WX={updated:ct.slice(0,10)||days[0][0],time:ct.slice(11,16),live:1,cur:{t:Math.round(j.current.temperature_2m),c:WMO(j.current.weather_code)},days};
+    try{localStorage.setItem("tearca_wx",JSON.stringify(WX))}catch(e){}
+  }catch(e){}
+  WXL=false;weather();home();
+}
+loadWeather();
+setInterval(loadWeather,20*60*1000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)loadWeather()});
+setInterval(()=>{home();if(tab==="bus")bus()},30000);
+</script>
+</body>
+</html>
