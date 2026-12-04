@@ -1,0 +1,16 @@
+{
+  "name": "tearca-info",
+  "version": "1.0.0",
+  "description": "Tearca Info - Healthcare information website",
+  "scripts": {
+    "dev": "python -m http.server 8000",
+    "build": "echo 'Static site - no build needed'",
+    "lint": "echo 'No linting configured'"
+  },
+  "keywords": ["healthcare", "tearca"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@vercel/analytics": "^1.1.1"
+  }
+}
