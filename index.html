@@ -14,6 +14,20 @@
 <meta name="theme-color" content="#f4f6f5" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b1210" media="(prefers-color-scheme: dark)">
 <title>Tearca Info</title>
+<meta name="description" content="Orari i autobusit, moti, ushqim dhe kafe, taksi, shëndeti dhe shërbime në Tearcë.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tearca Info">
+<meta property="og:title" content="Tearca Info">
+<meta property="og:description" content="Orari i autobusit, moti, ushqim dhe kafe, taksi, shëndeti dhe shërbime në Tearcë.">
+<meta property="og:url" content="https://tearcainfo.com/">
+<meta property="og:image" content="https://tearcainfo.com/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tearca Info">
+<meta property="og:locale" content="sq_AL">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tearcainfo.com/og-image.png">
 <style>
 :root{--bg:#f4f6f5;--card:#fff;--ink:#0e1a16;--mute:#66756e;--line:#e4eae7;--soft:#e9efec;--acc:#0f7b66;--acc-soft:#e0f1ec;--acc-ink:#fff;--navbg:rgba(255,255,255,.9);--warn:#fff4d6;--warn-ink:#6b5200;--shadow:0 1px 2px rgba(14,26,22,.04),0 6px 18px rgba(14,26,22,.04);
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
@@ -112,13 +126,21 @@ a.wx{display:block;text-decoration:none}
 .kv b{text-align:right;font-weight:600}
 .card p+.kv{margin-top:12px}
 #rep{margin:4px 0 14px;display:flex;flex-direction:column;align-items:center;gap:10px;font-size:.82rem}
+.hr{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex:none}
+.instb{padding:7px 11px;font-size:.72rem;gap:6px;border-radius:10px;white-space:nowrap}
+.mod{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center}
+.sheet{width:100%;max-width:640px;background:var(--card);color:var(--ink);border-radius:24px 24px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom,0px));max-height:88vh;overflow:auto}
+.step{display:flex;gap:12px;align-items:center;padding:13px 0;border-top:1px solid var(--line);font-size:.95rem}
+.step .n{width:28px;height:28px;border-radius:50%;background:var(--acc-soft);color:var(--acc);display:grid;place-items:center;font-weight:700;font-size:.82rem;flex:none}
+.step .ico{color:var(--acc)}
+button.btn{font-family:inherit}
 footer{max-width:640px;margin:6px auto 0;padding:0 20px;color:var(--mute);font-size:.74rem;text-align:center}
 </style>
 </head>
 <body>
 <header>
   <div class="brand"><div><h1 id="ttl"></h1><div class="sub" id="sub"></div></div></div>
-  <div class="langs" id="langs"></div>
+  <div class="hr"><div class="langs" id="langs"></div><div id="instbtn"></div></div>
 </header>
 <nav><div id="nav"></div></nav>
 <main>
@@ -169,7 +191,7 @@ sq:{title:"Tearca Info",sub:"Informata të dobishme për banorët",home:"Ballina
  rt:"Udhëtim së bashku",offer:"Ofroj vend",need:"Kërkoj vend",from:"Nga",to:"Drejt",date:"Data",time:"Ora",seats:"Vende",name:"Emri",phone:"Telefoni",post:"Posto",
  share:"Ndaj në WhatsApp",del:"Fshi",call:"Thirr",empty:"Nuk ka njoftime. Postoni të parin.",rnote:"Njoftimet ruhen vetëm në këtë pajisje. Përdorni “Ndaj” për t’i dërguar në grupet e fshatit.",
  emerg:"Numrat e urgjencës",gen:"Urgjenca e përgjithshme",police:"Policia",fire:"Zjarrfikësit",amb:"Ambulanca",
- foot:"© 2026 Tearca Info · Liridon Asani",place:"Vendi",about:"Rreth Tearcës",map:"Hap në hartë",rq:"Nuk e keni vendosur ende çfarë të gatuani sot?",rcta:"Shihni recetën e ditës",rday:"Receta e ditës",rq2:"Ju duhet taksi? Taksitë private në Tearcë ju çojnë në Tetovë, Gostivar, Shkup, aeroporte, Kosovë dhe Shqipëri.",pl_tearce:"Tearcë",pl_tetovo:"Tetovë",pl_skopje:"Shkup",pl_airport:"Aeroporti i Shkupit",pl_kosovo:"Kosovë",pl_gostivar:"Gostivar",pl_other:"Tjetër",pl_prairport:"Aeroporti i Prishtinës",pl_albania:"Shqipëri",pl_tiairport:"Aeroporti i Tiranës",txi:"Taksitë private në Tearcë ju çojnë drejt:",tnote:"Çmimin dhe vendin e marrjes konfirmojini kur telefononi.",son:"Hapur tani",soff:"Mbyllur",eday:"Çdo ditë",mts:"E hënë – e shtunë",sunc:"E diel: mbyllur",pp:"për person",pharm:"Barnatore",emt:"Urgjenca",health:"Shëndeti",clinic:"Klinika",sat:"E shtunë",h24:"Hapur 24 orë",gas:"Pompa e benzinës",polst:"Stacioni i Policisë Tearcë",post:"Posta e Tearcës",muni:"Komuna e Tearcës",svc:"Shërbime",web:"Faqja e internetit",seat:"E theksuar: qendra e komunës.",maddr:"Tearcë, 1224",newsh:"Titujt e fundit",newsd:"Lajme nga portalet në gjuhën shqipe dhe maqedonase. Hapen në faqet origjinale.",newsx:"Titujt zgjidhen automatikisht nga time.mk dhe fax.al. Tearca Info nuk mban përgjegjësi për përmbajtjen e tyre.",newsw:"titujt në maqedonisht",rep:"Raporto një gabim",repq:"Informacion i gabuar ose që mungon?",chk:"Kontrolluar së fundi: ",wsrc:"Të dhënat e motit: ",lic:"Teksti nga Wikipedia dhe Wikivoyage është përshtatur sipas licencës ",upd:"Përditësuar: ",ld:"Po ngarkohet…",notices:"Njoftime",news:"Lajme",dir:"Udhëzime",asrc:"Burimet: Wikipedia, Wikivoyage dhe listime turistike. Kontrolloni orarin e punës dhe itineraret para vizitës."},
+ foot:"© 2026 Tearca Info · Liridon Asani",place:"Vendi",about:"Rreth Tearcës",map:"Hap në hartë",rq:"Nuk e keni vendosur ende çfarë të gatuani sot?",rcta:"Shihni recetën e ditës",rday:"Receta e ditës",rq2:"Ju duhet taksi? Taksitë private në Tearcë ju çojnë në Tetovë, Gostivar, Shkup, aeroporte, Kosovë dhe Shqipëri.",pl_tearce:"Tearcë",pl_tetovo:"Tetovë",pl_skopje:"Shkup",pl_airport:"Aeroporti i Shkupit",pl_kosovo:"Kosovë",pl_gostivar:"Gostivar",pl_other:"Tjetër",pl_prairport:"Aeroporti i Prishtinës",pl_albania:"Shqipëri",pl_tiairport:"Aeroporti i Tiranës",txi:"Taksitë private në Tearcë ju çojnë drejt:",tnote:"Çmimin dhe vendin e marrjes konfirmojini kur telefononi.",son:"Hapur tani",soff:"Mbyllur",eday:"Çdo ditë",mts:"E hënë – e shtunë",sunc:"E diel: mbyllur",pp:"për person",pharm:"Barnatore",emt:"Urgjenca",health:"Shëndeti",clinic:"Klinika",sat:"E shtunë",h24:"Hapur 24 orë",gas:"Pompa e benzinës",polst:"Stacioni i Policisë Tearcë",post:"Posta e Tearcës",muni:"Komuna e Tearcës",svc:"Shërbime",web:"Faqja e internetit",seat:"E theksuar: qendra e komunës.",maddr:"Tearcë, 1224",newsh:"Titujt e fundit",newsd:"Lajme nga portalet në gjuhën shqipe dhe maqedonase. Hapen në faqet origjinale.",newsx:"Titujt zgjidhen automatikisht nga time.mk dhe fax.al. Tearca Info nuk mban përgjegjësi për përmbajtjen e tyre.",newsw:"titujt në maqedonisht",rep:"Raporto një gabim",repq:"Informacion i gabuar ose që mungon?",inst:"Instalo aplikacionin",instt:"Shtoje Tearca Info në ekranin kryesor, si aplikacion.",ist1:"Shtyp butonin Ndaj (katrori me shigjetë lart)",ist2:"Zgjidh «Shto te Ekrani Kryesor»",ist3:"Shtyp «Shto»",ast1:"Hap menynë e shfletuesit (tri pikat)",ast2:"Shtyp «Instalo aplikacionin» ose «Shto në ekranin kryesor»",inapp:"Këtë lidhje e hapët brenda një aplikacioni tjetër. Shtyp menynë (⋯) dhe zgjidh «Hap në shfletues» (Safari ose Chrome), pastaj instalo.",cls:"Mbyll",chk:"Kontrolluar së fundi: ",wsrc:"Të dhënat e motit: ",lic:"Teksti nga Wikipedia dhe Wikivoyage është përshtatur sipas licencës ",upd:"Përditësuar: ",ld:"Po ngarkohet…",notices:"Njoftime",news:"Lajme",dir:"Udhëzime",asrc:"Burimet: Wikipedia, Wikivoyage dhe listime turistike. Kontrolloni orarin e punës dhe itineraret para vizitës."},
 mk:{title:"Теарца Инфо",sub:"Корисни информации за жителите",home:"Почетна",bus:"Автобус",weather:"Време",eat:"Храна и кафе",taxi:"Такси",info:"Инфо",
  next:"Следно поаѓање",inm:"за",min:"мин",tt:"Теарце → Тетово",tr:"Тетово → Теарце",wk:"Понеделник – петок",we:"Викенд",co:"Превозник",sp:"Почетна станица",sp_toTetovo:"Општина Теарце",sp_toTearce:"VERO Market",nowe:"Нема наведен ред на возење за викенд. Прашајте го превозникот.",mon:"Понеделник од",
  sbus:"Редот на возење е пример. Потврдете го кај превозникот пред употреба.",none:"Нема повеќе поаѓања денес",tmr:"Утре од",
@@ -179,7 +201,7 @@ mk:{title:"Теарца Инфо",sub:"Корисни информации за 
  rt:"Заеднички превоз",offer:"Нудам место",need:"Барам место",from:"Од",to:"До",date:"Датум",time:"Час",seats:"Места",name:"Име",phone:"Телефон",post:"Објави",
  share:"Сподели на WhatsApp",del:"Избриши",call:"Повикај",empty:"Нема огласи. Објавете први.",rnote:"Огласите се чуваат само на овој уред. Користете „Сподели“ за групите во селото.",
  emerg:"Броеви за итни случаи",gen:"Единствен број",police:"Полиција",fire:"Пожарникари",amb:"Брза помош",
- foot:"© 2026 Tearca Info · Лиридон Асани",place:"Место",about:"За Теарце",map:"Отвори на мапа",rq:"Не знаете што да готвите денес?",rcta:"Погледнете го рецептот на денот",rday:"Рецепт на денот",rq2:"Ви треба такси? Приватните такси во Теарце ве возат до Тетово, Гостивар, Скопје, аеродроми, Косово и Албанија.",pl_tearce:"Теарце",pl_tetovo:"Тетово",pl_skopje:"Скопје",pl_airport:"Аеродром Скопје",pl_kosovo:"Косово",pl_gostivar:"Гостивар",pl_other:"Друго",pl_prairport:"Аеродром Приштина",pl_albania:"Албанија",pl_tiairport:"Аеродром Тирана",txi:"Приватните такси во Теарце ве возат до:",tnote:"Потврдете ја цената и местото на подигање при повикот.",son:"Сега отворено",soff:"Затворено",eday:"Секој ден",mts:"Понеделник – сабота",sunc:"Недела: затворено",pp:"по личност",pharm:"Аптека",emt:"Итни случаи",health:"Здравје",clinic:"Клиника",sat:"Сабота",h24:"Отворено 24 часа",gas:"Бензинска пумпа",polst:"Полициска станица Теарце",post:"Пошта Теарце",muni:"Општина Теарце",svc:"Услуги",web:"Веб-страница",seat:"Означено: седиште на општината.",maddr:"Теарце, 1224",newsh:"Најнови наслови",newsd:"Вести од порталите на македонски и албански јазик. Се отвораат на оригиналните страници.",newsx:"Насловите ги избираат автоматски time.mk и fax.al. Tearca Info не презема одговорност за нивната содржина.",newsw:"наслови на македонски",rep:"Пријави грешка",repq:"Погрешна или недостасувачка информација?",chk:"Последна проверка: ",wsrc:"Податоци за времето: ",lic:"Текстот од Википедија и Wikivoyage е адаптиран според лиценцата ",upd:"Ажурирано: ",ld:"Се вчитува…",notices:"Известувања",news:"Вести",dir:"Насоки",asrc:"Извори: Википедија, Wikivoyage и туристички водичи. Работното време и рутите проверете ги пред посета."},
+ foot:"© 2026 Tearca Info · Лиридон Асани",place:"Место",about:"За Теарце",map:"Отвори на мапа",rq:"Не знаете што да готвите денес?",rcta:"Погледнете го рецептот на денот",rday:"Рецепт на денот",rq2:"Ви треба такси? Приватните такси во Теарце ве возат до Тетово, Гостивар, Скопје, аеродроми, Косово и Албанија.",pl_tearce:"Теарце",pl_tetovo:"Тетово",pl_skopje:"Скопје",pl_airport:"Аеродром Скопје",pl_kosovo:"Косово",pl_gostivar:"Гостивар",pl_other:"Друго",pl_prairport:"Аеродром Приштина",pl_albania:"Албанија",pl_tiairport:"Аеродром Тирана",txi:"Приватните такси во Теарце ве возат до:",tnote:"Потврдете ја цената и местото на подигање при повикот.",son:"Сега отворено",soff:"Затворено",eday:"Секој ден",mts:"Понеделник – сабота",sunc:"Недела: затворено",pp:"по личност",pharm:"Аптека",emt:"Итни случаи",health:"Здравје",clinic:"Клиника",sat:"Сабота",h24:"Отворено 24 часа",gas:"Бензинска пумпа",polst:"Полициска станица Теарце",post:"Пошта Теарце",muni:"Општина Теарце",svc:"Услуги",web:"Веб-страница",seat:"Означено: седиште на општината.",maddr:"Теарце, 1224",newsh:"Најнови наслови",newsd:"Вести од порталите на македонски и албански јазик. Се отвораат на оригиналните страници.",newsx:"Насловите ги избираат автоматски time.mk и fax.al. Tearca Info не презема одговорност за нивната содржина.",newsw:"наслови на македонски",rep:"Пријави грешка",repq:"Погрешна или недостасувачка информација?",inst:"Инсталирај ја апликацијата",instt:"Додајте го Tearca Info на почетниот екран како апликација.",ist1:"Допрете го копчето Сподели (квадрат со стрелка нагоре)",ist2:"Изберете „Додај на почетен екран“",ist3:"Допрете „Додај“",ast1:"Отворете го менито на прелистувачот (три точки)",ast2:"Допрете „Инсталирај апликација“ или „Додај на почетен екран“",inapp:"Ја отворивте врската во друга апликација. Допрете го менито (⋯) и изберете „Отвори во прелистувач“ (Safari или Chrome), па инсталирајте.",cls:"Затвори",chk:"Последна проверка: ",wsrc:"Податоци за времето: ",lic:"Текстот од Википедија и Wikivoyage е адаптиран според лиценцата ",upd:"Ажурирано: ",ld:"Се вчитува…",notices:"Известувања",news:"Вести",dir:"Насоки",asrc:"Извори: Википедија, Wikivoyage и туристички водичи. Работното време и рутите проверете ги пред посета."},
 tr:{title:"Tearca Info",sub:"Sakinler için faydalı bilgiler",home:"Ana sayfa",bus:"Otobüs",weather:"Hava durumu",eat:"Yemek & Kahve",taxi:"Taksi",info:"Bilgi",
  next:"Sonraki sefer",inm:"Kalan:",min:"dk",tt:"Tearce → Tetovo",tr:"Tetovo → Tearce",wk:"Pazartesi – Cuma",we:"Hafta sonu",
  sbus:"Tarife örnek verilerdir. Kullanmadan önce işletmeciyle doğrulayın.",none:"Bugün başka sefer yok",tmr:"Yarın ilk sefer",mon:"Pazartesi ilk sefer",
@@ -200,7 +222,7 @@ tr:{title:"Tearca Info",sub:"Sakinler için faydalı bilgiler",home:"Ana sayfa",
  rt:"Ortak yolculuk",offer:"Yer sunuyorum",need:"Yer arıyorum",from:"Nereden",to:"Nereye",date:"Tarih",time:"Saat",seats:"Koltuk",name:"Ad",phone:"Telefon",post:"Yayınla",
  share:"WhatsApp’ta paylaş",del:"Sil",call:"Ara",empty:"Henüz ilan yok. İlk ilanı siz verin.",rnote:"İlanlar yalnızca bu cihazda saklanır. Köy gruplarına göndermek için “Paylaş” düğmesini kullanın.",
  emerg:"Acil durum numaraları",gen:"Genel acil durum",police:"Polis",fire:"İtfaiye",amb:"Ambulans",
- foot:"© 2026 Tearca Info · Liridon Asani",about:"Tearce hakkında",map:"Haritada aç",rq:"Bugün ne pişireceğinize karar vermediniz mi?",rcta:"Günün tarifine göz atın",rday:"Günün tarifi",rq2:"Taksiye mi ihtiyacınız var? Tearce’deki özel taksiler sizi Tetovo, Gostivar, Üsküp, havalimanları, Kosova ve Arnavutluk’a götürür.",pl_tearce:"Tearce",pl_tetovo:"Tetovo",pl_skopje:"Üsküp",pl_airport:"Üsküp Havalimanı",pl_kosovo:"Kosova",pl_gostivar:"Gostivar",pl_other:"Diğer",pl_prairport:"Priştine Havalimanı",pl_albania:"Arnavutluk",pl_tiairport:"Tiran Havalimanı",txi:"Tearce’deki özel taksiler sizi şu yerlere götürür:",tnote:"Aradığınızda fiyatı ve alış noktasını teyit edin.",son:"Şimdi açık",soff:"Kapalı",eday:"Her gün",mts:"Pazartesi – Cumartesi",sunc:"Pazar: kapalı",pp:"kişi başı",pharm:"Eczane",emt:"Acil",health:"Sağlık",clinic:"Klinik",sat:"Cumartesi",h24:"24 saat açık",gas:"Akaryakıt istasyonu",polst:"Tearce Polis Karakolu",post:"Tearce Postanesi",muni:"Tearce Belediyesi",svc:"Hizmetler",web:"Web sitesi",seat:"Vurgulu: belediye merkezi.",maddr:"Tearce, 1224",newsh:"Son başlıklar",newsd:"Makedonca ve Arnavutça haber sitelerinden başlıklar. Orijinal sitelerde açılır.",newsx:"Başlıklar time.mk ve fax.al tarafından otomatik seçilir. Tearca Info bu içeriklerden sorumlu değildir.",newsw:"Makedonca başlıklar",rep:"Hata bildir",repq:"Yanlış veya eksik bilgi mi var?",chk:"Son kontrol: ",wsrc:"Hava verileri: ",lic:"Vikipedi ve Wikivoyage metinleri şu lisansla uyarlanmıştır: ",upd:"Güncelleme: ",ld:"Yükleniyor…",notices:"Duyurular",news:"Haberler",dir:"Yol tarifi",wg:"Google’da canlı hava",wtx:"Canlı durum için Google’ı açın.",asrc:"Kaynaklar: Vikipedi, Wikivoyage ve turizm listeleri. Çalışma saatlerini ve güzergâhları ziyaretten önce kontrol edin."},
+ foot:"© 2026 Tearca Info · Liridon Asani",about:"Tearce hakkında",map:"Haritada aç",rq:"Bugün ne pişireceğinize karar vermediniz mi?",rcta:"Günün tarifine göz atın",rday:"Günün tarifi",rq2:"Taksiye mi ihtiyacınız var? Tearce’deki özel taksiler sizi Tetovo, Gostivar, Üsküp, havalimanları, Kosova ve Arnavutluk’a götürür.",pl_tearce:"Tearce",pl_tetovo:"Tetovo",pl_skopje:"Üsküp",pl_airport:"Üsküp Havalimanı",pl_kosovo:"Kosova",pl_gostivar:"Gostivar",pl_other:"Diğer",pl_prairport:"Priştine Havalimanı",pl_albania:"Arnavutluk",pl_tiairport:"Tiran Havalimanı",txi:"Tearce’deki özel taksiler sizi şu yerlere götürür:",tnote:"Aradığınızda fiyatı ve alış noktasını teyit edin.",son:"Şimdi açık",soff:"Kapalı",eday:"Her gün",mts:"Pazartesi – Cumartesi",sunc:"Pazar: kapalı",pp:"kişi başı",pharm:"Eczane",emt:"Acil",health:"Sağlık",clinic:"Klinik",sat:"Cumartesi",h24:"24 saat açık",gas:"Akaryakıt istasyonu",polst:"Tearce Polis Karakolu",post:"Tearce Postanesi",muni:"Tearce Belediyesi",svc:"Hizmetler",web:"Web sitesi",seat:"Vurgulu: belediye merkezi.",maddr:"Tearce, 1224",newsh:"Son başlıklar",newsd:"Makedonca ve Arnavutça haber sitelerinden başlıklar. Orijinal sitelerde açılır.",newsx:"Başlıklar time.mk ve fax.al tarafından otomatik seçilir. Tearca Info bu içeriklerden sorumlu değildir.",newsw:"Makedonca başlıklar",rep:"Hata bildir",repq:"Yanlış veya eksik bilgi mi var?",inst:"Uygulamayı yükle",instt:"Tearca Info’yu ana ekranınıza uygulama olarak ekleyin.",ist1:"Paylaş düğmesine dokunun (yukarı oklu kare)",ist2:"“Ana Ekrana Ekle”yi seçin",ist3:"“Ekle”ye dokunun",ast1:"Tarayıcı menüsünü açın (üç nokta)",ast2:"“Uygulamayı yükle” veya “Ana ekrana ekle”ye dokunun",inapp:"Bu bağlantıyı başka bir uygulamanın içinde açtınız. Menüye (⋯) dokunun ve “Tarayıcıda aç” (Safari veya Chrome) seçeneğini seçin, sonra yükleyin.",cls:"Kapat",chk:"Son kontrol: ",wsrc:"Hava verileri: ",lic:"Vikipedi ve Wikivoyage metinleri şu lisansla uyarlanmıştır: ",upd:"Güncelleme: ",ld:"Yükleniyor…",notices:"Duyurular",news:"Haberler",dir:"Yol tarifi",wg:"Google’da canlı hava",wtx:"Canlı durum için Google’ı açın.",asrc:"Kaynaklar: Vikipedi, Wikivoyage ve turizm listeleri. Çalışma saatlerini ve güzergâhları ziyaretten önce kontrol edin."},
 en:{title:"Tearca Info",sub:"Useful information for residents",home:"Home",bus:"Bus",weather:"Weather",eat:"Food & Coffee",taxi:"Taxi",info:"Info",
  next:"Next departure",inm:"in",min:"min",tt:"Tearce → Tetovo",tr:"Tetovo → Tearce",wk:"Monday – Friday",we:"Weekend",co:"Company",sp:"Starting point",sp_toTetovo:"Municipality of Tearce",sp_toTearce:"VERO Market",nowe:"No weekend times listed. Ask the operator.",mon:"Monday from",
  sbus:"Timetable is SAMPLE data. Confirm with the bus operator before relying on it.",none:"No more departures today",tmr:"Tomorrow from",
@@ -210,7 +232,7 @@ en:{title:"Tearca Info",sub:"Useful information for residents",home:"Home",bus:"
  rt:"Share a ride",offer:"Offering seats",need:"Need a ride",from:"From",to:"To",date:"Date",time:"Time",seats:"Seats",name:"Name",phone:"Phone",post:"Post",
  share:"Share on WhatsApp",del:"Delete",call:"Call",empty:"No posts yet. Be the first.",rnote:"Posts are saved on this device only. Use Share to send them to your village groups.",
  emerg:"Emergency numbers",gen:"General emergency",police:"Police",fire:"Fire",amb:"Ambulance",
- foot:"© 2026 Tearca Info · Liridon Asani",place:"Place",about:"About Tearce",map:"Open in Maps",rq:"Haven’t decided what to cook today?",rcta:"Check today’s recipe",rday:"Today’s recipe",rq2:"Need a taxi? Private taxis in Tearce take you to Tetovo, Gostivar, Skopje, airports, Kosovo and Albania.",pl_tearce:"Tearce",pl_tetovo:"Tetovo",pl_skopje:"Skopje",pl_airport:"Skopje Airport",pl_kosovo:"Kosovo",pl_gostivar:"Gostivar",pl_other:"Other",pl_prairport:"Prishtina Airport",pl_albania:"Albania",pl_tiairport:"Tirana Airport",txi:"Private taxis in Tearce take you to:",tnote:"Confirm the price and pick-up point when you call.",son:"Open now",soff:"Closed",eday:"Every day",mts:"Monday – Saturday",sunc:"Sunday: closed",pp:"per person",pharm:"Pharmacy",emt:"Emergency",health:"Health",clinic:"Clinic",sat:"Saturday",h24:"Open 24 hours",gas:"Gas station",polst:"Police Station Tearce",post:"Post Office Tearce",muni:"Municipality of Tearce",svc:"Services",web:"Website",seat:"Highlighted: municipal seat.",maddr:"Tearcë, 1224",newsh:"Latest headlines",newsd:"Headlines from Macedonian and Albanian news sites. They open on the original sites.",newsx:"Headlines are chosen automatically by time.mk and fax.al. Tearca Info is not responsible for their content.",newsw:"headlines in Macedonian",rep:"Report a mistake",repq:"Wrong or missing information?",chk:"Last checked: ",wsrc:"Weather data: ",lic:"Text from Wikipedia and Wikivoyage is adapted under the licence ",upd:"Updated: ",ld:"Loading…",notices:"Notices",news:"News",dir:"Directions",asrc:"Sources: Wikipedia, Wikivoyage and travel listings. Check opening times and routes before you visit."}
+ foot:"© 2026 Tearca Info · Liridon Asani",place:"Place",about:"About Tearce",map:"Open in Maps",rq:"Haven’t decided what to cook today?",rcta:"Check today’s recipe",rday:"Today’s recipe",rq2:"Need a taxi? Private taxis in Tearce take you to Tetovo, Gostivar, Skopje, airports, Kosovo and Albania.",pl_tearce:"Tearce",pl_tetovo:"Tetovo",pl_skopje:"Skopje",pl_airport:"Skopje Airport",pl_kosovo:"Kosovo",pl_gostivar:"Gostivar",pl_other:"Other",pl_prairport:"Prishtina Airport",pl_albania:"Albania",pl_tiairport:"Tirana Airport",txi:"Private taxis in Tearce take you to:",tnote:"Confirm the price and pick-up point when you call.",son:"Open now",soff:"Closed",eday:"Every day",mts:"Monday – Saturday",sunc:"Sunday: closed",pp:"per person",pharm:"Pharmacy",emt:"Emergency",health:"Health",clinic:"Clinic",sat:"Saturday",h24:"Open 24 hours",gas:"Gas station",polst:"Police Station Tearce",post:"Post Office Tearce",muni:"Municipality of Tearce",svc:"Services",web:"Website",seat:"Highlighted: municipal seat.",maddr:"Tearcë, 1224",newsh:"Latest headlines",newsd:"Headlines from Macedonian and Albanian news sites. They open on the original sites.",newsx:"Headlines are chosen automatically by time.mk and fax.al. Tearca Info is not responsible for their content.",newsw:"headlines in Macedonian",rep:"Report a mistake",repq:"Wrong or missing information?",inst:"Install the app",instt:"Add Tearca Info to your home screen like an app.",ist1:"Tap the Share button (the square with an arrow up)",ist2:"Choose “Add to Home Screen”",ist3:"Tap “Add”",ast1:"Open the browser menu (three dots)",ast2:"Tap “Install app” or “Add to Home screen”",inapp:"You opened this link inside another app. Tap the menu (⋯) and choose “Open in browser” (Safari or Chrome), then install.",cls:"Close",chk:"Last checked: ",wsrc:"Weather data: ",lic:"Text from Wikipedia and Wikivoyage is adapted under the licence ",upd:"Updated: ",ld:"Loading…",notices:"Notices",news:"News",dir:"Directions",asrc:"Sources: Wikipedia, Wikivoyage and travel listings. Check opening times and routes before you visit."}
 };
 // ====== APP ======
 const TABS=["home","bus","weather","eat","taxi","health","info"];
@@ -254,6 +276,11 @@ IC.heart='<path d="M12 20.5C7.5 17.6 4 14.3 4 10.2A4.2 4.2 0 0 1 12 8.1a4.2 4.2 
 IC.mail='<rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m4 8 8 5.5L20 8"/>';
 IC.globe='<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/>';
 IC.news='<path d="M5 4.5h11a1.5 1.5 0 0 1 1.5 1.5v13.5H7a2 2 0 0 1-2-2z"/><path d="M17.5 8.5H19A1.5 1.5 0 0 1 20.5 10v7.5a2 2 0 0 1-2 2h-1"/><path d="M8 8.5h6M8 12h6M8 15.5h3.5"/>';
+IC.share='<path d="M12 15V3M8 7l4-4 4 4"/><path d="M6 11H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-1"/>';
+IC.plussq='<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/>';
+IC.more='<circle cx="12" cy="5.5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="18.5" r="1"/>';
+IC.dl='<path d="M12 4v11M8 11l4 4 4-4M5 20h14"/>';
+IC.check='<path d="M5 12.5l4.5 4.5L19 7.5"/>';
 IC.fuel='<path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M4 21h12M8 8h4"/><path d="M15 9h2a2 2 0 0 1 2 2v5.5a1.5 1.5 0 0 0 3 0V10l-3-3"/>';
 IC.tpin='<path d="M12 21.5s-7-5.9-7-11.5a7 7 0 0 1 14 0c0 5.6-7 11.5-7 11.5z"/><path d="M8.7 8h6.6M12 8v6.4"/>';
 const NAVIC={home:"home",bus:"bus",weather:"weather",eat:"food",taxi:"taxi",health:"heart",info:"info"};
@@ -286,6 +313,7 @@ function head(){
   TABS.forEach(k=>{const a=link("#"+k,"","");a.append(ic(NAVIC[k],21),el("span","",t(k)));a.dataset.k=k;N.append(a)});
   $("#foot").textContent=t("foot");
   const rp=$("#rep");rp.textContent="";rp.append(el("span","mute",t("repq")),lb(link(REPORT,"btn",""),"alert",t("rep")));
+  installBtn();
   
 }
 function wxToday(){const n=new Date(),p=x=>String(x).padStart(2,'0'),today=n.getFullYear()+'-'+p(n.getMonth()+1)+'-'+p(n.getDate()),i=WX.days.findIndex(x=>x[0]===today);if(i<0)return null;const d=WX.days[i],fresh=WX.updated===today;return{d,fresh,tp:fresh?WX.cur.t:d[1],c:fresh?WX.cur.c:d[4]}}
@@ -306,6 +334,35 @@ function newsCard(s){
   }
   const dsc=el("p","mute",t("newsx"));dsc.style.margin="12px 0 0";c.append(dsc);
   s.append(c);
+}
+// ====== INSTALL AS A PHONE APP ======
+let DEF=null,INSTALLED=false;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();DEF=e;installBtn()});
+window.addEventListener("appinstalled",()=>{DEF=null;INSTALLED=true;installBtn()});
+const isStandalone=()=>(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;
+const uaInfo=()=>{const u=navigator.userAgent||"";return{ios:/iPad|iPhone|iPod/.test(u)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),android:/Android/i.test(u),inapp:/FBAN|FBAV|FB_IAB|Instagram|Messenger|WhatsApp|Line\/|TikTok|Snapchat|MicroMessenger/i.test(u)}};
+function closeSheet(){const m=document.getElementById("instmod");if(m)m.remove()}
+function installSheet(){
+  closeSheet();const u=uaInfo(),m=el("div","mod"),sh=el("div","sheet");m.id="instmod";
+  m.onclick=e=>{if(e.target===m)closeSheet()};
+  const hd=el("div","ah"),ai=el("div","aic");ai.append(ic("dl",20));hd.append(ai,el("b","",t("inst")));sh.append(hd);
+  if(u.inapp){const w=el("div","warn",t("inapp"));w.style.margin="14px 0 0";sh.append(w)}
+  const steps=u.ios?[["share",t("ist1")],["plussq",t("ist2")],["check",t("ist3")]]:[["more",t("ast1")],["dl",t("ast2")]];
+  const st=el("div","");st.style.marginTop="10px";
+  steps.forEach((x,i)=>{const r=el("div","step"),n=el("div","n",String(i+1));r.append(n,ic(x[0],22),el("span","",x[1]));st.append(r)});
+  sh.append(st);
+  const b=el("button","btn pri",t("cls"));b.style.cssText="width:100%;margin-top:14px;padding:14px";b.onclick=closeSheet;sh.append(b);
+  m.append(sh);document.body.append(m);
+}
+function installBtn(){
+  const h=document.getElementById("instbtn");if(!h)return;h.textContent="";
+  if(isStandalone()||INSTALLED)return;
+  const u=uaInfo();if(!(DEF||u.ios||u.android))return;
+  const bt=el("button","btn pri instb","");bt.append(ic("dl",14),document.createTextNode(t("inst")));
+  bt.onclick=async()=>{
+    if(DEF&&!u.inapp){try{DEF.prompt();const r=await DEF.userChoice;if(r&&r.outcome==="accepted")INSTALLED=true}catch(e){}DEF=null;installBtn();return}
+    installSheet()};
+  h.append(bt);
 }
 function home(){
   const s=$("#home");s.textContent="";
