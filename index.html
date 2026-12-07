@@ -134,6 +134,31 @@ a.wx{display:block;text-decoration:none}
 .step .n{width:28px;height:28px;border-radius:50%;background:var(--acc-soft);color:var(--acc);display:grid;place-items:center;font-weight:700;font-size:.82rem;flex:none}
 .step .ico{color:var(--acc)}
 button.btn{font-family:inherit}
+/* ---- small, quiet motion (only opacity and position; switched off for people who prefer less motion) ---- */
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes slideUp{from{transform:translateY(40px);opacity:.6}to{transform:none;opacity:1}}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+@keyframes drift{from{transform:translateX(-3px)}to{transform:translateX(3px)}}
+@keyframes bob{0%,100%{transform:translateY(-1px)}50%{transform:translateY(3px)}}
+@keyframes pulseDot{0%,100%{opacity:1}50%{opacity:.35}}
+section.enter>*{animation:fadeUp .34s ease both}
+section.enter>*:nth-child(2){animation-delay:.04s}
+section.enter>*:nth-child(3){animation-delay:.08s}
+section.enter>*:nth-child(4){animation-delay:.12s}
+section.enter>*:nth-child(5){animation-delay:.16s}
+section.enter>*:nth-child(n+6){animation-delay:.2s}
+.btn,.seg button,.langs button,nav a,a.wx{transition:transform .12s ease,background-color .2s ease,color .2s ease}
+.btn:active,.seg button:active,.langs button:active{transform:scale(.96)}
+nav a:active{transform:scale(.94)}
+a.wx:active{transform:scale(.99)}
+.wx.clear .ico svg,.wx.snow .ico svg{animation:spinSlow 40s linear infinite}
+.wx.cloudy .ico svg,.wx.partly_cloudy .ico svg{animation:drift 6s ease-in-out infinite alternate}
+.wx.rain .ico svg{animation:bob 2.6s ease-in-out infinite}
+.badge.o::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;margin-right:6px;vertical-align:middle;animation:pulseDot 2.2s ease-in-out infinite}
+.mod{animation:fadeIn .2s ease both}
+.sheet{animation:slideUp .28s ease both}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 footer{max-width:640px;margin:6px auto 0;padding:0 20px;color:var(--mute);font-size:.74rem;text-align:center}
 </style>
 </head>
@@ -298,8 +323,9 @@ const toM=s=>{const p=s.split(":");return +p[0]*60+ +p[1]};
 function sched(d){const n=new Date(),day=n.getDay(),set=(day===0||day===6)?"we":"wk",list=BUS[d][set],m=n.getHours()*60+n.getMinutes();return{set,list,m,rem:list.filter(x=>toM(x)>=m)}}
 function nextLine(d){const s=sched(d);if(!s.rem.length){const w=new Date().getDay();return{txt:t("none"),sub:t(w>=1&&w<=4?"tmr":"mon")+" "+BUS[d].wk[0]}}const x=s.rem[0];return{txt:x,sub:t("inm")+" "+(toM(x)-s.m)+" "+t("min")}}
 function show(){
-  const nt=TABS.includes(location.hash.slice(1))?location.hash.slice(1):"home";if(nt!==tab)window.scrollTo(0,0);tab=nt;
+  const nt=TABS.includes(location.hash.slice(1))?location.hash.slice(1):"home";const changed=nt!==tab;if(changed)window.scrollTo(0,0);tab=nt;
   TABS.forEach(k=>{$("#"+k).classList.toggle("on",k===tab)});
+  if(changed)enterAnim($("#"+tab));
   [...document.querySelectorAll("#nav a")].forEach(a=>a.classList.toggle("on",a.dataset.k===tab));
 }
 function $(s){return document.querySelector(s)}
@@ -308,7 +334,7 @@ function head(){
   $("#ttl").textContent=t("title");$("#sub").textContent=t("sub");document.title=t("title");document.documentElement.lang=lang;
   
   const L=$("#langs");L.textContent="";
-  [["sq","SQ"],["mk","MK"],["tr","TR"],["en","EN"]].forEach(([k,l])=>{const b=el("button",k===lang?"on":"",l);b.onclick=()=>{lang=k;try{localStorage.setItem("tearce_lang",k)}catch(e){}renderAll()};L.append(b)});
+  [["sq","SQ"],["mk","MK"],["tr","TR"],["en","EN"]].forEach(([k,l])=>{const b=el("button",k===lang?"on":"",l);b.onclick=()=>{lang=k;try{localStorage.setItem("tearce_lang",k)}catch(e){}renderAll();enterAnim(document.querySelector("section.on"))};L.append(b)});
   const N=$("#nav");N.textContent="";
   TABS.forEach(k=>{const a=link("#"+k,"","");a.append(ic(NAVIC[k],21),el("span","",t(k)));a.dataset.k=k;N.append(a)});
   $("#foot").textContent=t("foot");
@@ -341,6 +367,7 @@ window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();DEF=e;insta
 window.addEventListener("appinstalled",()=>{DEF=null;INSTALLED=true;installBtn()});
 const isStandalone=()=>(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;
 const uaInfo=()=>{const u=navigator.userAgent||"";return{ios:/iPad|iPhone|iPod/.test(u)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),android:/Android/i.test(u),inapp:/FBAN|FBAV|FB_IAB|Instagram|Messenger|WhatsApp|Line\/|TikTok|Snapchat|MicroMessenger/i.test(u)}};
+function enterAnim(sec){if(!sec)return;sec.classList.remove("enter");void sec.offsetWidth;sec.classList.add("enter");clearTimeout(sec._t);sec._t=setTimeout(()=>sec.classList.remove("enter"),700)}
 function closeSheet(){const m=document.getElementById("instmod");if(m)m.remove()}
 function installSheet(){
   closeSheet();const u=uaInfo(),m=el("div","mod"),sh=el("div","sheet");m.id="instmod";
@@ -624,6 +651,7 @@ function about(){
 function renderAll(){head();home();bus();weather();eat();taxi();health();info();show()}
 window.addEventListener("hashchange",show);
 renderAll();
+enterAnim($("#home"));
 // ====== LIVE WEATHER (Open-Meteo, free, no key). Works when the page is hosted on your own site. ======
 const WMO=c=>c<=1?"clear":c===2?"partly_cloudy":(c===3||c===45||c===48)?"cloudy":((c>=71&&c<=77)||c===85||c===86)?"snow":"rain";
 async function loadWeather(){
