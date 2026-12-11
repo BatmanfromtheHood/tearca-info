@@ -54,6 +54,23 @@ section{display:none}section.on{display:block}
 .mute{color:var(--mute);font-size:.85rem}
 p.mute{margin:12px 4px}
 .warn{background:var(--warn);color:var(--warn-ink);border-radius:14px;padding:10px 14px;font-size:.86rem;margin-bottom:12px}
+.notice{background:var(--warn);color:var(--warn-ink);border-radius:14px;padding:12px 14px;margin-bottom:12px}
+.notice summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none}
+.notice summary::-webkit-details-marker{display:none}
+.notice-title{min-width:0;overflow-wrap:anywhere}
+.notice-label{display:block;font-size:.75rem;font-weight:600}
+.notice-more{display:flex;align-items:center;gap:6px;margin-left:auto;font-size:.8rem}
+.notice[open] .notice-more .ico{transform:rotate(180deg)}
+.notice p{margin:10px 0 0;overflow-wrap:anywhere;white-space:pre-line}
+.service-shortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.service-shortcuts .btn{min-width:0;min-height:54px;padding:9px 10px;line-height:1.2;text-align:center;overflow-wrap:anywhere}
+@media (max-width:520px){
+  .service-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .service-shortcuts .btn:not(.pri){flex-direction:column;min-height:76px}
+  .service-shortcuts .btn.pri{grid-column:1/-1}
+}
+@keyframes busGlide{from{transform:translateX(var(--bus-offset));opacity:.55}to{transform:translateX(0);opacity:1}}
+.bus-glide{animation:busGlide .35s ease-out both}
 nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--navbg);-webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
 nav div{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(7,1fr);padding:7px 4px 5px}
 nav a{display:flex;flex-direction:column;align-items:center;gap:3px;text-decoration:none;color:var(--mute);font-size:.58rem;font-weight:600;line-height:1.1;text-align:center;padding:1px;min-width:0}
@@ -169,12 +186,13 @@ footer{max-width:640px;margin:6px auto 0;padding:0 20px;color:var(--mute);font-s
 </header>
 <nav><div id="nav"></div></nav>
 <main>
+  <div id="notice"></div>
   <section id="home"></section>
   <section id="bus"></section>
   <section id="weather"></section>
   <section id="eat"></section>
   <section id="taxi"></section>
-  <section id="health"></section>
+  <section id="services"></section>
   <section id="info"></section>
 </main>
 <footer><div id="rep"></div><div id="foot"></div></footer>
@@ -259,8 +277,26 @@ en:{title:"Tearca Info",sub:"Useful information for residents",home:"Home",bus:"
  emerg:"Emergency numbers",gen:"General emergency",police:"Police",fire:"Fire",amb:"Ambulance",
  foot:"© 2026 Tearca Info · Liridon Asani",place:"Place",about:"About Tearce",map:"Open in Maps",rq:"Haven’t decided what to cook today?",rcta:"Check today’s recipe",rday:"Today’s recipe",rq2:"Need a taxi? Private taxis in Tearce take you to Tetovo, Gostivar, Skopje, airports, Kosovo and Albania.",pl_tearce:"Tearce",pl_tetovo:"Tetovo",pl_skopje:"Skopje",pl_airport:"Skopje Airport",pl_kosovo:"Kosovo",pl_gostivar:"Gostivar",pl_other:"Other",pl_prairport:"Prishtina Airport",pl_albania:"Albania",pl_tiairport:"Tirana Airport",txi:"Private taxis in Tearce take you to:",tnote:"Confirm the price and pick-up point when you call.",son:"Open now",soff:"Closed",eday:"Every day",mts:"Monday – Saturday",sunc:"Sunday: closed",pp:"per person",pharm:"Pharmacy",emt:"Emergency",health:"Health",clinic:"Clinic",sat:"Saturday",h24:"Open 24 hours",gas:"Gas station",polst:"Police Station Tearce",post:"Post Office Tearce",muni:"Municipality of Tearce",svc:"Services",web:"Website",seat:"Highlighted: municipal seat.",maddr:"Tearcë, 1224",newsh:"Latest headlines",newsd:"Headlines from Macedonian and Albanian news sites. They open on the original sites.",newsx:"Headlines are chosen automatically by time.mk and fax.al. Tearca Info is not responsible for their content.",newsw:"headlines in Macedonian",rep:"Report a mistake",repq:"Wrong or missing information?",inst:"Install the app",instt:"Add Tearca Info to your home screen like an app.",ist1:"Tap the Share button (the square with an arrow up)",ist2:"Choose “Add to Home Screen”",ist3:"Tap “Add”",ast1:"Open the browser menu (three dots)",ast2:"Tap “Install app” or “Add to Home screen”",inapp:"You opened this link inside another app. Tap the menu (⋯) and choose “Open in browser” (Safari or Chrome), then install.",cls:"Close",chk:"Last checked: ",wsrc:"Weather data: ",lic:"Text from Wikipedia and Wikivoyage is adapted under the licence ",upd:"Updated: ",ld:"Loading…",notices:"Notices",news:"News",dir:"Directions",asrc:"Sources: Wikipedia, Wikivoyage and travel listings. Check opening times and routes before you visit."}
 };
+// ====== SERVICE DIRECTORY AND NOTICES ======
+const LOCAL_TEXT = {
+  sq: {allServices:"Shiko të gjitha shërbimet",publicServices:"Shërbime publike",healthServices:"Klinika dhe barnatore",fuelServices:"Karburant",noticeLabel:"Njoftim",noticeDetails:"Hollësitë"},
+  mk: {allServices:"Види ги сите услуги",publicServices:"Јавни услуги",healthServices:"Клиники и аптеки",fuelServices:"Гориво",noticeLabel:"Известување",noticeDetails:"Детали"},
+  tr: {allServices:"Tüm hizmetleri gör",publicServices:"Kamu hizmetleri",healthServices:"Klinikler ve eczaneler",fuelServices:"Akaryakıt",noticeLabel:"Duyuru",noticeDetails:"Ayrıntılar"},
+  en: {allServices:"View all services",publicServices:"Public services",healthServices:"Clinics and pharmacies",fuelServices:"Fuel",noticeLabel:"Notice",noticeDetails:"Details"}
+};
+
+// Each notice has startsOn and endsOn dates (YYYY-MM-DD, inclusive in Tearce),
+// plus sq, mk, tr and en objects, each with a title and detail. List the highest
+// priority notice first. An empty list hides the banner.
+const NOTICES = [];
+const NOTICE_DATE = new Intl.DateTimeFormat("sv-SE", {
+  timeZone:"Europe/Skopje", year:"numeric", month:"2-digit", day:"2-digit"
+});
+let shownNotice;
+let noticeLanguage;
+
 // ====== APP ======
-const TABS=["home","bus","weather","eat","taxi","health","info"];
+const TABS=["home","bus","weather","eat","taxi","services","info"];
 const IC={
 home:'<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/>',
 bus:'<rect x="4" y="3.5" width="16" height="14.5" rx="3"/><path d="M4 11.5h16M7.5 21v-3M16.5 21v-3"/><circle cx="8.2" cy="14.8" r=".5"/><circle cx="15.8" cy="14.8" r=".5"/>',
@@ -308,7 +344,7 @@ IC.dl='<path d="M12 4v11M8 11l4 4 4-4M5 20h14"/>';
 IC.check='<path d="M5 12.5l4.5 4.5L19 7.5"/>';
 IC.fuel='<path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M4 21h12M8 8h4"/><path d="M15 9h2a2 2 0 0 1 2 2v5.5a1.5 1.5 0 0 0 3 0V10l-3-3"/>';
 IC.tpin='<path d="M12 21.5s-7-5.9-7-11.5a7 7 0 0 1 14 0c0 5.6-7 11.5-7 11.5z"/><path d="M8.7 8h6.6M12 8v6.4"/>';
-const NAVIC={home:"home",bus:"bus",weather:"weather",eat:"food",taxi:"taxi",health:"heart",info:"info"};
+const NAVIC={home:"home",bus:"bus",weather:"weather",eat:"food",taxi:"taxi",services:"landmark",info:"info"};
 function ic(n,z){const s=document.createElement("span");s.className="ico";z=z||20;s.innerHTML='<svg class="i" viewBox="0 0 24 24" width="'+z+'" height="'+z+'" aria-hidden="true">'+(IC[n]||"")+'</svg>';return s}
 const wic=(c,z)=>ic({clear:"sun",cloudy:"cloud",partly_cloudy:"cloudsun",rain:"rain",snow:"snow"}[c]||"cloud",z);
 function lb(a,i,x){a.textContent="";a.append(ic(i,16),document.createTextNode(x));return a}
@@ -316,17 +352,30 @@ function meta(i,x){const e=el("div","meta");e.append(ic(i,16),document.createTex
 function stat(i,x){const e=el("span","stat");e.append(ic(i,16),document.createTextNode(x));return e}
 let lang="sq",dir="toTetovo",flt="restaurant",tab="home";
 try{const s=localStorage.getItem("tearce_lang");if(s&&T[s])lang=s;else{const n=(navigator.language||"").slice(0,2);lang=n==="mk"?"mk":n==="tr"?"tr":n==="en"?"en":"sq"}}catch(e){}
-const t=k=>T[lang][k]||k;
+const t=k=>LOCAL_TEXT[lang][k]||T[lang][k]||k;
 function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
 function link(href,cls,txt){const a=el("a",cls,txt);a.href=href;if(href.startsWith("https://")||href.startsWith("tel:")){a.target="_blank";a.rel="noopener"}return a}
 const toM=s=>{const p=s.split(":");return +p[0]*60+ +p[1]};
 function sched(d){const n=new Date(),day=n.getDay(),set=(day===0||day===6)?"we":"wk",list=BUS[d][set],m=n.getHours()*60+n.getMinutes();return{set,list,m,rem:list.filter(x=>toM(x)>=m)}}
 function nextLine(d){const s=sched(d);if(!s.rem.length){const w=new Date().getDay();return{txt:t("none"),sub:t(w>=1&&w<=4?"tmr":"mon")+" "+BUS[d].wk[0]}}const x=s.rem[0];return{txt:x,sub:t("inm")+" "+(toM(x)-s.m)+" "+t("min")}}
 function show(){
-  const nt=TABS.includes(location.hash.slice(1))?location.hash.slice(1):"home";const changed=nt!==tab;if(changed)window.scrollTo(0,0);tab=nt;
+  const route=location.hash.slice(1)==="health"?"services/health":location.hash.slice(1);
+  const [page, category]=route.split("/");
+  const nt=TABS.includes(page)?page:"home";
+  const changed=nt!==tab;
+  if(changed || (nt==="services"&&!category))window.scrollTo(0,0);
+  tab=nt;
   TABS.forEach(k=>{$("#"+k).classList.toggle("on",k===tab)});
   if(changed)enterAnim($("#"+tab));
-  [...document.querySelectorAll("#nav a")].forEach(a=>a.classList.toggle("on",a.dataset.k===tab));
+  document.querySelectorAll("#nav a").forEach(a=>{
+    const current=a.dataset.k===tab;
+    a.classList.toggle("on",current);
+    if(current)a.setAttribute("aria-current","page");
+    else a.removeAttribute("aria-current");
+  });
+  if(nt==="services"&&["public","health","fuel"].includes(category)){
+    $("#services-"+category).scrollIntoView();
+  }
 }
 function $(s){return document.querySelector(s)}
 const REPORT="https://m.me/TearcaInfo";
@@ -336,7 +385,7 @@ function head(){
   const L=$("#langs");L.textContent="";
   [["sq","SQ"],["mk","MK"],["tr","TR"],["en","EN"]].forEach(([k,l])=>{const b=el("button",k===lang?"on":"",l);b.onclick=()=>{lang=k;try{localStorage.setItem("tearce_lang",k)}catch(e){}renderAll();enterAnim(document.querySelector("section.on"))};L.append(b)});
   const N=$("#nav");N.textContent="";
-  TABS.forEach(k=>{const a=link("#"+k,"","");a.append(ic(NAVIC[k],21),el("span","",t(k)));a.dataset.k=k;N.append(a)});
+  TABS.forEach(k=>{const a=link("#"+k,"","");a.append(ic(NAVIC[k],21),el("span","",t(k==="services"?"svc":k)));a.dataset.k=k;N.append(a)});
   $("#foot").textContent=t("foot");
   const rp=$("#rep");rp.textContent="";rp.append(el("span","mute",t("repq")),lb(link(REPORT,"btn",""),"alert",t("rep")));
   installBtn();
@@ -391,6 +440,44 @@ function installBtn(){
     installSheet()};
   h.append(bt);
 }
+function notice(){
+  const today=NOTICE_DATE.format(new Date());
+  const current=NOTICES.find(item=>item.startsOn<=today&&item.endsOn>=today);
+  if(current===shownNotice&&lang===noticeLanguage)return;
+
+  const host=$("#notice");
+  const open=current===shownNotice&&host.firstElementChild?.open;
+  shownNotice=current;
+  noticeLanguage=lang;
+  host.replaceChildren();
+  if(!current)return;
+
+  const copy=current[lang];
+  const details=el("details","notice");
+  details.open=Boolean(open);
+  const summary=el("summary");
+  const title=el("span","notice-title");
+  title.append(el("span","notice-label",t("noticeLabel")),el("strong","",copy.title));
+  const more=el("span","notice-more",t("noticeDetails"));
+  const chevron=el("span","ico","⌄");
+  chevron.setAttribute("aria-hidden","true");
+  more.append(chevron);
+  summary.append(ic("alert",20),title,more);
+  details.append(summary,el("p","",copy.detail));
+  host.append(details);
+}
+function serviceShortcuts(){
+  const card=el("div","card service-shortcuts");
+  SERVICE_GROUPS.slice(0,2).forEach(({id,label,icon})=>{
+    const shortcut=link("#services/"+id,"btn","");
+    shortcut.append(ic(icon,16),el("span","",t(label)));
+    card.append(shortcut);
+  });
+  const all=link("#services","btn pri","");
+  all.append(ic("landmark",16),el("span","",t("allServices")));
+  card.append(all);
+  return card;
+}
 function home(){
   const s=$("#home");s.textContent="";
   s.append(el("h2","sl",t("next")));
@@ -402,6 +489,7 @@ function home(){
     rt.append(el("div",isT?"big":"none",n.txt),el("div","cdn",n.sub));
     r.append(ib,l,rt);dc.append(r)});
   s.append(dc);
+  s.append(el("h2","sl",t("svc")),serviceShortcuts());
   const w=wxToday();
   if(w){
     const a=link("#weather","wx "+w.c,""),r=el("div","r"),l=el("div","");
@@ -416,14 +504,39 @@ function home(){
   TAXIS.forEach(x=>{const h=el("div","",x.n+" · "+x.p);h.style.cssText="font-weight:600;margin-top:14px";rd.append(h);x.t.forEach(n=>rd.append(callRow(n)))});
   s.append(rd);
 }
-function bus(){
+function bus(animate=false){
   const s=$("#bus");s.textContent="";
   if(BUS_SAMPLE)s.append(el("div","warn",t("sbus")));
   const sg=el("div","seg");
-  ["toTetovo","toTearce"].forEach(d=>{const b=el("button",d===dir?"on":"",t(d==="toTetovo"?"tt":"tr"));b.onclick=()=>{dir=d;bus()};sg.append(b)});
+  ["toTetovo","toTearce"].forEach(d=>{
+    const b=el("button",d===dir?"on":"",t(d==="toTetovo"?"tt":"tr"));
+    b.id="bus-"+d;
+    b.type="button";
+    b.setAttribute("aria-pressed",String(d===dir));
+    b.onclick=()=>{
+      if(dir===d)return;
+      dir=d;
+      bus(true);
+      $("#bus-"+d).focus({preventScroll:true});
+    };
+    sg.append(b);
+  });
   s.append(sg);
   const co=el("div","card"),ah=el("div","ah"),ai=el("div","aic"),cl=el("div","");
-  ai.append(ic("bus",20));cl.append(el("b","",BUS_CO));const ca=lb(link("tel:"+BUS_TEL.replace(/\s/g,""),"btn sm",""),"phone",BUS_TEL),sp=el("div","mute",t("sp")+": "+t("sp_"+dir));sp.style.marginTop="12px";ah.append(ai,cl,ca);co.append(ah,sp);s.append(co);
+  const busIcon=ic("bus",20);
+  if(animate){
+    busIcon.classList.add("bus-glide");
+    busIcon.style.setProperty("--bus-offset",dir==="toTetovo"?"-9px":"9px");
+  }
+  ai.append(busIcon);cl.append(el("b","",BUS_CO));const ca=lb(link("tel:"+BUS_TEL.replace(/\s/g,""),"btn sm",""),"phone",BUS_TEL),sp=el("div","mute",t("sp")+": "+t("sp_"+dir));sp.style.marginTop="12px";ah.append(ai,cl,ca);co.append(ah,sp);
+  const times=el("div");
+  times.id="bus-timetable";
+  s.append(co,times);
+  busTimes();
+}
+function busTimes(){
+  const s=$("#bus-timetable");
+  s.replaceChildren();
   const sc=sched(dir);
   ["wk","we"].forEach(set=>{
     s.append(el("h2","sl",t(set)+(set===sc.set?" · "+t("today"):"")));
@@ -527,16 +640,32 @@ function hcard(x,icon,sub){
   if(x.e)a.append(lb(link("mailto:"+x.e,"btn",""),"mail",x.e));
   c.append(a);return c;
 }
-function health(){
-  const s=$("#health");s.textContent="";
-  s.append(el("h2","sl",t("clinic")));CLINICS.forEach(x=>s.append(hcard(x,"heart","clinic")));
-  s.append(el("h2","sl",t("pharm")));PHARM.forEach(x=>s.append(hcard(x,"pharm","pharm")));
-}
 let itab="emerg";
 const wkS=a=>[null,a,a,a,a,a,null];
 const POLICE={k:"polst",i:"shield",p:"+389 44 381 092",h24:1,m:"https://www.google.com/maps/dir/?api=1&destination=42.075509%2C21.0512474&destination_place_id=ChIJH5cbJq_1UxMRcRmzxa8i2d4"};
 const POST={k:"post",i:"mail",p:"+389 44 381 001",ln:[["wk","08:00–15:00"],["sat","08:00–13:00"],["sunc",""]],sch:[null,"08:00-15:00","08:00-15:00","08:00-15:00","08:00-15:00","08:00-15:00","08:00-13:00"],m:"https://www.google.com/maps/dir/?api=1&destination=42.0746064%2C21.052331&destination_place_id=ChIJN-bzQwD1UxMRxNA8RcaMf6k"};
 const MUNI_C={k:"muni",i:"landmark",p:"+389 44 381 336",e:"komunatearce@tearce.gov.mk",a:"maddr",web:"https://www.tearce.gov.mk/?lang=en",ln:[["wk","08:00–16:00"]],sch:wkS("08:00-16:00")};
+const SERVICE_GROUPS=[
+  {id:"public",label:"publicServices",icon:"landmark",render(group){
+    [MUNI_C,POST,POLICE].forEach(item=>group.append(svcCard(item)));
+  }},
+  {id:"health",label:"healthServices",icon:"heart",render(group){
+    CLINICS.forEach(item=>group.append(hcard(item,"heart","clinic")));
+    PHARM.forEach(item=>group.append(hcard(item,"pharm","pharm")));
+  }},
+  {id:"fuel",label:"fuelServices",icon:"fuel",render:gasCards}
+];
+function services(){
+  const s=$("#services");
+  s.replaceChildren();
+  SERVICE_GROUPS.forEach(({id,label,render})=>{
+    const group=el("div");
+    group.id="services-"+id;
+    group.append(el("h2","sl",t(label)));
+    render(group);
+    s.append(group);
+  });
+}
 const MUNI={
 sq:{t:"Komuna e Tearcës",p:"Komuna e Tearcës (maqedonisht: Општина Теарце) është komunë rurale në veriperëndim të Maqedonisë së Veriut, në Rajonin Statistikor të Pollogut. Qendra administrative është fshati Tearcë (kodi postar 1224).",r:[["Sipërfaqja","136,54 km² (rikrijuar si komunë në vitin 1996)"],["Popullsia","17.694 (regjistrimi i vitit 2021)"],["Strukturë etnike","Shqiptarë 83,1%, maqedonas 11,95%, turq 2,16%"],["Kufijtë","Kosova (veri), Jegunovcë (lindje dhe jug), Tetova (perëndim)"],["Kodi postar","1224"],["Prefiksi telefonik","044"],["Targat e automjeteve","TE"],["Zona orare","UTC+1 (CET)"]],vt:"Fshatrat e komunës (13)",v:["Tearcë","Brezna","Dobroshti","Gllogja","Jelloshniku","Leshka","Nepreshteni","Nerashti","Odri","Përca","Përshefca","Sllatina","Varvara"]},
 mk:{t:"Општина Теарце",p:"Општина Теарце (албански: Komuna e Tearcës) е рурална општина во северозападна Северна Македонија, во Полошкиот статистички регион. Административен центар е селото Теарце (поштенски број 1224).",r:[["Површина","136,54 км² (повторно востановена како општина во 1996 година)"],["Население","17.694 (попис од 2021)"],["Структура","Албанци 83,1%, Македонци 11,95%, Турци 2,16%"],["Граници","Косово (север), Јегуновце (исток и југ), Тетово (запад)"],["Поштенски број","1224"],["Повикувачки број","044"],["Регистарски таблички","ТЕ"],["Временска зона","UTC+1 (средноевропско време)"]],vt:"Села во општината (13)",v:["Теарце","Брезно","Доброште","Глоѓи","Јелошник","Лешок","Непроштено","Нераште","Одри","Првце","Пршевце","Слатино","Варвара"]},
@@ -572,10 +701,9 @@ function gasCards(s){
 function info(){
   const s=$("#info");s.textContent="";
   const sg=el("div","seg");
-  [["emerg","emt"],["svc","svc"],["about","about"]].forEach(([k,l])=>{const b=el("button",k===itab?"on":"",t(l));b.onclick=()=>{itab=k;info()};sg.append(b)});
+  [["emerg","emt"],["about","about"]].forEach(([k,l])=>{const b=el("button",k===itab?"on":"",t(l));b.onclick=()=>{itab=k;info()};sg.append(b)});
   s.append(sg);
   if(itab==="about")return about();
-  if(itab==="svc"){s.append(svcCard(MUNI_C),svcCard(POST));gasCards(s);return}
   s.append(el("h2","sl",t("emerg")));
   const g=el("div","emg");g.style.marginBottom="12px";
   [["112","gen","alert"],["192","police","shield"],["193","fire","flame"],["194","amb","pharm"]].forEach(([n,k,i])=>{const a=link("tel:"+n,"","");a.append(ic(i,22),el("b","",n),el("span","l",t(k)));g.append(a)});
@@ -648,7 +776,7 @@ function about(){
     if(i===0)muniCards(s)});
   {const sp=el("p","mute",t("asrc")),lp=el("p","mute",t("lic")),cc=link("https://creativecommons.org/licenses/by-sa/4.0/","","CC BY-SA 4.0");cc.style.color="var(--acc)";lp.style.marginTop="-6px";lp.append(cc);s.append(sp,lp)}
 }
-function renderAll(){head();home();bus();weather();eat();taxi();health();info();show()}
+function renderAll(){head();notice();home();bus();weather();eat();taxi();services();info();show()}
 window.addEventListener("hashchange",show);
 renderAll();
 enterAnim($("#home"));
@@ -668,9 +796,9 @@ async function loadWeather(){
 }
 loadWeather();
 setInterval(loadWeather,20*60*1000);
-document.addEventListener("visibilitychange",()=>{if(!document.hidden)loadWeather()});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){notice();loadWeather()}});
 if("serviceWorker" in navigator&&/^https?:/.test(location.protocol)){window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})})}
-setInterval(()=>{home();if(tab==="bus")bus()},30000);
+setInterval(()=>{notice();home();if(tab==="bus")busTimes()},30000);
 </script>
 </body>
 </html>
