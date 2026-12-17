@@ -145,6 +145,28 @@ a.wx{display:block;text-decoration:none}
 .card p+.kv{margin-top:12px}
 #rep{margin:4px 0 14px;display:flex;flex-direction:column;align-items:center;gap:10px;font-size:.82rem}
 .hr{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex:none}
+.header-tools{display:flex;align-items:center;gap:8px}
+#instbtn:empty{display:none}
+#search-open{padding:9px 11px;font-size:.8rem}
+@media(max-width:460px){
+  header{flex-wrap:wrap;gap:10px}
+  .hr{width:100%;align-items:stretch}
+  .header-tools{justify-content:space-between}
+  #instbtn{text-align:right}
+}
+body:has(#search-dialog[open]){overflow:hidden}
+#search-dialog{width:min(604px,calc(100% - 24px));max-width:none;max-height:85vh;max-height:85dvh;margin:calc(12px + env(safe-area-inset-top,0px)) auto auto;padding:0;border:1px solid var(--line);border-radius:20px;background:var(--bg);color:var(--ink);overscroll-behavior:contain}
+#search-dialog::backdrop{background:rgba(5,19,14,.42)}
+.search-head{position:sticky;top:0;z-index:1;background:var(--card);padding:14px;border-bottom:1px solid var(--line)}
+.search-head h2{margin:0;font-size:1rem}
+#search-close{padding:10px 12px}
+#search-input{display:block;width:100%;margin-top:10px;padding:12px 14px;font:inherit;font-size:16px;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:12px}
+#search-input:focus{outline:2px solid var(--acc)}
+#search-status{margin:10px 2px 0}
+#search-results:not(:empty){padding:0 12px 2px}
+#search-results .ah{flex-wrap:wrap}
+#search-results .ah>div:nth-child(2){flex:1;min-width:110px;overflow-wrap:anywhere}
+#search-results .btn{max-width:100%;overflow-wrap:anywhere}
 .instb{padding:7px 11px;font-size:.72rem;gap:6px;border-radius:10px;white-space:nowrap}
 .mod{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center}
 .sheet{width:100%;max-width:640px;background:var(--card);color:var(--ink);border-radius:24px 24px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom,0px));max-height:88vh;overflow:auto}
@@ -183,8 +205,25 @@ footer{max-width:640px;margin:6px auto 0;padding:0 20px;color:var(--mute);font-s
 <body>
 <header>
   <div class="brand"><div><h1 id="ttl"></h1><div class="sub" id="sub"></div></div></div>
-  <div class="hr"><div class="langs" id="langs"></div><div id="instbtn"></div></div>
+  <div class="hr">
+    <div class="header-tools">
+      <button type="button" class="btn" id="search-open" aria-haspopup="dialog" aria-controls="search-dialog"></button>
+      <div class="langs" id="langs"></div>
+    </div>
+    <div id="instbtn"></div>
+  </div>
 </header>
+<dialog id="search-dialog" aria-labelledby="search-title">
+  <div class="search-head">
+    <div class="row">
+      <h2 id="search-title"></h2>
+      <button type="button" class="btn" id="search-close"></button>
+    </div>
+    <input id="search-input" type="search" autocomplete="off" autofocus aria-controls="search-results">
+    <p id="search-status" class="mute" role="status"></p>
+  </div>
+  <div id="search-results"></div>
+</dialog>
 <nav><div id="nav"></div></nav>
 <main>
   <div id="notice"></div>
@@ -300,6 +339,7 @@ let noticeLanguage;
 // ====== APP ======
 const TABS=["home","bus","weather","eat","taxi","services","info"];
 const IC={
+search:'<circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/>',
 anvil:'<path d="M2 7h20l-2 3-5 3v3l3 3H6l3-3v-3L4 10 2 7zM9 7V5h8v2"/>',
 scissors:'<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="m8.2 8.2 12 12m-12-4.4 12-12"/>',
 school:'<path d="M3 21h18M5 21V9l7-5 7 5v12M10 21v-5h4v5m-2-12v3m-1.5-1.5h3"/>',
@@ -400,7 +440,89 @@ function show(){
 }
 function $(s){return document.querySelector(s)}
 const REPORT="https://m.me/TearcaInfo";
+const SEARCH_TEXT={
+  sq:{button:"Kërko",title:"Biznese lokale dhe shërbime",hint:"Kërko sipas emrit ose shërbimit",empty:"Nuk u gjet asnjë rezultat.",results:"Rezultate"},
+  mk:{button:"Пребарај",title:"Локални бизниси и услуги",hint:"Пребарајте по име или услуга",empty:"Нема резултати.",results:"Резултати"},
+  tr:{button:"Ara",title:"Yerel işletmeler ve hizmetler",hint:"Ada veya hizmete göre ara",empty:"Sonuç bulunamadı.",results:"Sonuçlar"},
+  en:{button:"Search",title:"Local businesses and services",hint:"Search by name or service",empty:"No results found.",results:"Results"}
+};
+const searchDialog=$("#search-dialog");
+const searchInput=$("#search-input");
+const searchResults=$("#search-results");
+const searchAliases={
+  pharm:"farmaci farmacia barnatore apteka аптеки pharmacies",
+  clinic:"ambulanca mjek doktor doctor лекар sağlık ocağı",
+  carMechanic:"mekanik automekanik autoservis servis mechanic автомеханичар автосервис tamirci",
+  tailor:"robaqepes rrobaqepes krojac",
+  blacksmith:"farketar kovac",
+  barbershop:"berber barber",
+  gas:"karburant benzin petrol fuel",
+  gym:"fitness fitnes palestër теретана",
+  elementarySchool:"shkolla school okul училиште",
+  ironworking:"hekur hekurpunues iron metalwork",
+  polst:"polici policia police policija полиција",
+  post:"posta post office пошта",
+  muni:"komuna municipality opština општина",
+  mosque:"xhamia mosque cami џамија",
+  orthodoxChurch:"kisha church kilise црква"
+};
+function normalizeSearch(value){
+  return value.toLowerCase().normalize("NFD").replace(/\p{M}/gu,"").replaceAll("ı","i")
+    .replace(/[^\p{L}\p{N}]+/gu," ").trim();
+}
+function searchTerms(item,type){
+  const words=[item.n,item.nm,item.contact,item.p,item.e,searchAliases[type]];
+  for(const {code} of LANGUAGES){
+    words.push(item["n_"+code],item["a_"+code],LOCAL_TEXT[code][type],T[code][type]);
+  }
+  if(!item.k)words.push(item.a);
+  return normalizeSearch(words.join(" "));
+}
+function updateSearch(){
+  const copy=SEARCH_TEXT[lang];
+  const query=normalizeSearch(searchInput.value);
+  const status=$("#search-status");
+  searchResults.replaceChildren();
+  if(!query){
+    status.textContent=copy.hint;
+    return;
+  }
+  const words=query.split(" ");
+  let count=0;
+  for(const [selector,label] of [["#services-businesses","localBusinesses"],["#services-directory","svc"]]){
+    const matches=[];
+    for(const card of $(selector).querySelectorAll("[data-search]")){
+      if(words.every(word=>card.dataset.search.includes(word)))matches.push(card.cloneNode(true));
+    }
+    if(matches.length){
+      searchResults.append(el("h2","sl",t(label)),...matches);
+      count+=matches.length;
+    }
+  }
+  status.textContent=count?copy.results+" · "+count:copy.empty;
+}
+$("#search-open").onclick=()=>{
+  searchInput.value="";
+  updateSearch();
+  searchDialog.showModal();
+  searchInput.focus();
+};
+$("#search-close").onclick=()=>searchDialog.close();
+searchInput.oninput=()=>{
+  searchDialog.scrollTop=0;
+  updateSearch();
+};
+searchDialog.onclick=event=>{
+  if(event.target===searchDialog)searchDialog.close();
+};
+window.addEventListener("hashchange",()=>searchDialog.close());
 function head(){
+  const copy=SEARCH_TEXT[lang];
+  lb($("#search-open"),"search",copy.button);
+  $("#search-title").textContent=copy.title;
+  $("#search-close").textContent=t("cls");
+  searchInput.placeholder=copy.hint;
+  searchInput.setAttribute("aria-label",copy.hint);
   $("#ttl").textContent=t("title");$("#sub").textContent=t("sub");document.title=t("title");document.documentElement.lang=lang;
   
   const L=$("#langs");L.textContent="";
@@ -777,6 +899,7 @@ function openSch(sc){const n=new Date(),x=sc[n.getDay()];if(!x)return false;cons
 const phn=n=>{const q=String(n).replace(/[^\d+]/g,"");return q.startsWith("+")?q:q.startsWith("00")?"+"+q.slice(2):"+389"+q.replace(/^0/,"")};
 function listingCard(x,icon,sub){
   const o=x.sch?openSch(x.sch):null,c=el("div","card"),ah=el("div","ah"),ai=el("div","aic"),cl=el("div","");
+  c.dataset.search=searchTerms(x,sub);
   ai.append(ic(icon,20));
   cl.append(el("b","",nmx(x)));
   if(sub)cl.append(el("div","mute",t(sub)));
@@ -925,6 +1048,7 @@ en:{t:"Municipality of Tearce",p:"Tearce Municipality (Macedonian: Општин�
 };
 function svcCard(x){
   const c=el("div","card"),ah=el("div","ah"),ai=el("div","aic"),cl=el("div",""),a=el("div","acts");
+  c.dataset.search=searchTerms(x,x.k);
   ai.append(ic(x.i,20));cl.append(el("b","",t(x.k)));ah.append(ai,cl);
   let bd=null;
   if(x.h24)bd=el("span","badge o",t("h24"));
@@ -945,6 +1069,7 @@ function svcCard(x){
 }
 function gasCards(s){
   GAS.forEach(x=>{const c=el("div","card"),ah=el("div","ah"),ai=el("div","aic"),cl=el("div",""),a=el("div","acts"),bd=el("span","badge o",t("h24"));
+    c.dataset.search=searchTerms(x,"gas");
     ai.append(ic("fuel",20));cl.append(el("b","",nmx(x)),el("div","mute",t("gas")));bd.style.marginLeft="auto";ah.append(ai,cl,bd);
     a.append(lb(link("tel:"+x.p.replace(/\s/g,""),"btn pri",""),"phone",x.p),lb(link(x.m,"btn",""),"nav",t("dir")));
     c.append(ah,a);s.append(c)});
